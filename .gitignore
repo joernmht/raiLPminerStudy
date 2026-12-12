@@ -23,3 +23,6 @@ studies/*/audit/forms/returned/
 studies/benchmark_2026/data/
 studies/benchmark_2026/requests_per_day.*.json
 studies/benchmark_workflows_2026/requests_per_day.*.json
+# Per-machine request counters of Experiment 3.
+studies/*/requests_per_day.*.json
+studies/steer_2026/fig_steer.png

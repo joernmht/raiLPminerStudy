@@ -209,6 +209,9 @@ def retest(d: dict) -> dict:
         "same_clean": sum((i["stratum"] == "clean") == bool(r["clean"]) for i, r in rows),
         "changes": dict(Counter(f"{i['stage']}>{r['stage']}" for i, r in rows
                                 if i["stage"] != r["stage"])),
+        "usable": sum(i["stage"] == "usable" for i, r in rows),
+        "usable_lost": sum(i["stage"] == "usable" and r["stage"] != "usable" for i, r in rows),
+        "within_two": sum(abs(x) <= 2 for x in dc),
         "sized": len(sized),
         "same_constraints": sum(x == 0 for x in dc), "same_variables": sum(x == 0 for x in dv),
         "max_abs_delta_constraints": max((abs(x) for x in dc), default=None),
@@ -330,6 +333,9 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
     m["rtSized"] = _n(t["sized"])
     m["rtSameConstraints"] = _n(t["same_constraints"])
     m["rtSameConstraintsShare"] = pct(t["same_constraints"], t["sized"])
+    m["rtUsable"] = _n(t["usable"])
+    m["rtUsableLost"] = _n(t["usable_lost"])
+    m["rtWithinTwo"] = _n(t["within_two"])
     m["rtMaxDelta"] = _n(t["max_abs_delta_constraints"])
     for key, tag in (("failing|baseline", "FailingDraft"), ("failing|feedback", "FailingGraph"),
                      ("failing|generic", "FailingGeneric"), ("repair|baseline", "RepairDraft"),
@@ -483,7 +489,7 @@ def figure(rep: dict) -> None:
                                         gridspec_kw={"width_ratios": [1.0, 1.05, 1.25]})  # fmt: skip
     # A: clean after one and two rounds, per stratum and arm
     keys = [*STRATA]
-    labels = ["Nonlinear", "Other check", "Detached"]
+    labels = ["nonlinear", "other", "detached"]
     w = 0.36
     for j, (arm, colour, light) in enumerate((("feedback", fs.TUERKIS, fs.LIGHTTUERKIS),
                                               ("generic", fs.GREY, fs.LIGHTGREY))):  # fmt: skip
@@ -506,12 +512,12 @@ def figure(rep: dict) -> None:
     ax1.set_ylabel(r"Clean after revision (\%)")
     ax1.set_title("A  Repair")
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (fs.TUERKIS, fs.GREY, fs.MIDGREY)]
-    ax1.legend(handles[:2], ["graph feedback", "generic"], loc="upper left",
-               bbox_to_anchor=(-0.02, 1.0), ncol=2, handlelength=1, columnspacing=1.0,
+    ax1.legend(handles[:2], ["graph feedback", "generic"], loc="upper center",
+               bbox_to_anchor=(0.5, -0.3), ncol=2, handlelength=1, columnspacing=1.0,
                borderaxespad=0.1, handletextpad=0.4)  # fmt: skip
     # B: change of constraint families per request, against the parser's own noise
     arms = ("generic", "grow", "shrink", "add")
-    names = ["generic", "larger", "smaller", "add a kind"]
+    names = ["generic", "larger", "smaller", "add\na kind"]
     colours = (fs.GREY, fs.MIDBLUE, fs.VIOLETT, fs.DUNKELBLAU)
     noise = sorted(t["delta_constraints"])
     if noise:
