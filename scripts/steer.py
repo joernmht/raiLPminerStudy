@@ -22,7 +22,8 @@ request. The drafts of all four workflows are revised in this one form. Generato
 parser are served by ScaDS; one process, the pacing of the study.
 
 The solve step repeats the study's solvability check (``scripts/solve_check.py``, the same
-translator and prompts) on the baseline drafts and on the final text of every arm.
+prompts; the translator is Codestral, since Devstral 2 is no longer offered) on the baseline
+drafts, on the final text of every arm and on the six published formulations.
 """
 
 from __future__ import annotations
@@ -82,6 +83,10 @@ MODELS: dict[str, dict] = {
     "qwen": {"served_id": "Qwen/Qwen3.8-27B",
              "extra": {"chat_template_kwargs": {"enable_thinking": False}}},
 }  # fmt: skip
+#: Devstral 2, the translator of the solvability check of 2026-10-07, is no longer offered;
+#: Codestral is its vendor's current code model and, like it, none of the generators.
+TRANSLATOR = "mistralai/codestral-2508"
+TRANSLATOR_PROVIDER = {"order": ["mistral"], "allow_fallbacks": False}
 PACING = PacingSpec(min_interval_s=3.0, max_requests_per_day=1700, request_timeout_s=900.0,
                     max_tries=6)  # fmt: skip
 
@@ -305,6 +310,14 @@ def _texts(spec) -> list[dict]:
                     out.append({"key": f"{item['id']}#{arm}", "id": item["id"], "arm": arm,
                                 "model": model, "stratum": item["stratum"], "text": text,
                                 "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()})  # fmt: skip
+    # The six published formulations calibrate the translator, as in the check of 2026-10-07.
+    for path in sorted((spec.root / "references").glob("P*.md")):
+        if path.stem[1:].rstrip("b").isdigit():
+            text = path.read_text(encoding="utf-8")
+            out.append({"key": f"ref:{path.stem}#reference", "id": f"ref:{path.stem}",
+                        "arm": "reference", "model": "published", "stratum": "reference",
+                        "text": text,
+                        "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()})  # fmt: skip
     return out
 
 
@@ -325,8 +338,8 @@ def solve(spec) -> None:
         messages = [{"role": "system", "content": sc.SYSTEM},
                     {"role": "user", "content": sc.CALL + t["text"]}]  # fmt: skip
         for rnd in range(sc.MAX_REPAIRS + 1):
-            body = {"model": sc.TRANSLATOR, "messages": list(messages), "temperature": 0.0,
-                    "seed": sc.SEED, "max_tokens": 16000, "provider": sc.PROVIDER,
+            body = {"model": TRANSLATOR, "messages": list(messages), "temperature": 0.0,
+                    "seed": sc.SEED, "max_tokens": 16000, "provider": TRANSLATOR_PROVIDER,
                     "usage": {"include": True}}  # fmt: skip
             try:
                 call = client.complete(body, describe=f"translator {t['key']} round {rnd}")
@@ -338,7 +351,7 @@ def solve(spec) -> None:
             final = result["outcome"] != "code_error" or rnd == sc.MAX_REPAIRS
             sc._append(path, {**{k: t[k] for k in ("key", "id", "arm", "model", "stratum",
                                                    "text_sha256")},
-                              "round": rnd, "prompt_version": sc.PROMPT_VERSION,
+                              "round": rnd, "prompt_version": sc.PROMPT_VERSION, "translator": TRANSLATOR,
                               "call": call.to_record(), "result": result, "final": final})  # fmt: skip
             _log(f"{t['key']} round {rnd}: {result['outcome']}")
             if final:

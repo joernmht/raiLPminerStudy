@@ -69,6 +69,12 @@ acts on each draft and needs no knowledge of the model.
   input papers are CC BY, so the texts may go to OpenRouter. Estimated cost: about 400 texts,
   650 requests, under 5 USD.
 
+**Amendment (2026-12-12, before the first translation):** OpenRouter no longer offers Devstral 2.
+The translator is `mistralai/codestral-2508` (provider Mistral), the vendor's current code model
+and none of the generators; prompts, repair rounds and solver are unchanged. The six published
+formulations are translated again as its calibration (Devstral: 2 of 6 optimal), and the numbers
+of this check are not compared with those of 2026-10-07.
+
 ## Outcomes fixed in advance
 
 1. Repair: share of drafts with findings that are clean after one and after two rounds, and
