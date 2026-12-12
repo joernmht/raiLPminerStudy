@@ -1,0 +1,299 @@
+{
+ "draws": 20000,
+ "models": {
+  "deepseek": {
+   "best": "OE",
+   "regret_fixed": {
+    "CFC": 0.2444,
+    "OE": 0.0,
+    "PS": 0.2222,
+    "ZS": 0.4222
+   },
+   "regret_random": 0.2222,
+   "share": {
+    "CFC": 0.7111,
+    "OE": 0.9556,
+    "PS": 0.7333,
+    "ZS": 0.5333
+   }
+  },
+  "glmflash": {
+   "best": "OE",
+   "regret_fixed": {
+    "CFC": 0.1556,
+    "OE": 0.0,
+    "PS": 0.0667,
+    "ZS": 0.1556
+   },
+   "regret_random": 0.0944,
+   "share": {
+    "CFC": 0.8222,
+    "OE": 0.9778,
+    "PS": 0.9111,
+    "ZS": 0.8222
+   }
+  },
+  "gptoss": {
+   "best": "PS",
+   "regret_fixed": {
+    "CFC": 0.4222,
+    "OE": 0.1111,
+    "PS": 0.0,
+    "ZS": 0.1556
+   },
+   "regret_random": 0.1722,
+   "share": {
+    "CFC": 0.4444,
+    "OE": 0.7556,
+    "PS": 0.8667,
+    "ZS": 0.7111
+   }
+  },
+  "minimax": {
+   "best": "PS",
+   "regret_fixed": {
+    "CFC": 0.2,
+    "OE": 0.2667,
+    "PS": 0.0,
+    "ZS": 0.2222
+   },
+   "regret_random": 0.1722,
+   "share": {
+    "CFC": 0.4222,
+    "OE": 0.3556,
+    "PS": 0.6222,
+    "ZS": 0.4
+   }
+  },
+  "qwen": {
+   "best": "PS",
+   "regret_fixed": {
+    "CFC": 0.1333,
+    "OE": 0.1556,
+    "PS": 0.0,
+    "ZS": 0.0222
+   },
+   "regret_random": 0.0778,
+   "share": {
+    "CFC": 0.7556,
+    "OE": 0.7333,
+    "PS": 0.8889,
+    "ZS": 0.8667
+   }
+  }
+ },
+ "probe": {
+  "1": {
+   "regret": {
+    "deepseek": 0.1814,
+    "glmflash": 0.088,
+    "gptoss": 0.1302,
+    "minimax": 0.1458,
+    "qwen": 0.0711
+   },
+   "regret_mean": 0.1233,
+   "runs": 4
+  },
+  "10": {
+   "regret": {
+    "deepseek": 0.0243,
+    "glmflash": 0.0367,
+    "gptoss": 0.0446,
+    "minimax": 0.0592,
+    "qwen": 0.033
+   },
+   "regret_mean": 0.0396,
+   "runs": 40
+  },
+  "15": {
+   "regret": {
+    "deepseek": 0.0069,
+    "glmflash": 0.0217,
+    "gptoss": 0.0298,
+    "minimax": 0.0336,
+    "qwen": 0.0223
+   },
+   "regret_mean": 0.0229,
+   "runs": 60
+  },
+  "2": {
+   "regret": {
+    "deepseek": 0.1436,
+    "glmflash": 0.082,
+    "gptoss": 0.1036,
+    "minimax": 0.13,
+    "qwen": 0.0621
+   },
+   "regret_mean": 0.1043,
+   "runs": 8
+  },
+  "3": {
+   "regret": {
+    "deepseek": 0.1122,
+    "glmflash": 0.0741,
+    "gptoss": 0.0876,
+    "minimax": 0.1181,
+    "qwen": 0.0575
+   },
+   "regret_mean": 0.0899,
+   "runs": 12
+  },
+  "5": {
+   "regret": {
+    "deepseek": 0.0709,
+    "glmflash": 0.0613,
+    "gptoss": 0.0683,
+    "minimax": 0.0963,
+    "qwen": 0.0477
+   },
+   "regret_mean": 0.0689,
+   "runs": 20
+  }
+ },
+ "regret_fixed_mean": {
+  "CFC": 0.2311,
+  "OE": 0.1067,
+  "PS": 0.0578,
+  "ZS": 0.1956
+ },
+ "regret_random_mean": 0.1478,
+ "seed": 20261212,
+ "transfer": {
+  "accepted_frozen": {
+   "models": {
+    "deepseek": {
+     "picks": [
+      "PS"
+     ],
+     "regret": 0.2222,
+     "score": {
+      "CFC": 12,
+      "OE": 18,
+      "PS": 23,
+      "ZS": 21
+     }
+    },
+    "glmflash": {
+     "picks": [
+      "ZS"
+     ],
+     "regret": 0.1556,
+     "score": {
+      "CFC": 5,
+      "OE": 14,
+      "PS": 14,
+      "ZS": 18
+     }
+    },
+    "gptoss": {
+     "picks": [
+      "OE",
+      "PS"
+     ],
+     "regret": 0.0556,
+     "score": {
+      "CFC": 15,
+      "OE": 25,
+      "PS": 25,
+      "ZS": 21
+     }
+    },
+    "minimax": {
+     "picks": [
+      "PS"
+     ],
+     "regret": 0.0,
+     "score": {
+      "CFC": 8,
+      "OE": 16,
+      "PS": 19,
+      "ZS": 9
+     }
+    },
+    "qwen": {
+     "picks": [
+      "ZS"
+     ],
+     "regret": 0.0222,
+     "score": {
+      "CFC": 7,
+      "OE": 18,
+      "PS": 20,
+      "ZS": 22
+     }
+    }
+   },
+   "regret_mean": 0.0911
+  },
+  "ok_original": {
+   "models": {
+    "deepseek": {
+     "picks": [
+      "OE"
+     ],
+     "regret": 0.0,
+     "score": {
+      "CFC": 13,
+      "OE": 15,
+      "PS": 12,
+      "ZS": 13
+     }
+    },
+    "glmflash": {
+     "picks": [
+      "CFC"
+     ],
+     "regret": 0.1556,
+     "score": {
+      "CFC": 15,
+      "OE": 14,
+      "PS": 14,
+      "ZS": 14
+     }
+    },
+    "gptoss": {
+     "picks": [
+      "ZS",
+      "CFC",
+      "OE",
+      "PS"
+     ],
+     "regret": 0.1722,
+     "score": {
+      "CFC": 14,
+      "OE": 14,
+      "PS": 14,
+      "ZS": 14
+     }
+    },
+    "minimax": {
+     "picks": [
+      "PS"
+     ],
+     "regret": 0.0,
+     "score": {
+      "CFC": 13,
+      "OE": 11,
+      "PS": 15,
+      "ZS": 14
+     }
+    },
+    "qwen": {
+     "picks": [
+      "CFC",
+      "OE",
+      "PS"
+     ],
+     "regret": 0.0963,
+     "score": {
+      "CFC": 15,
+      "OE": 15,
+      "PS": 15,
+      "ZS": 14
+     }
+    }
+   },
+   "regret_mean": 0.0848
+  }
+ }
+}

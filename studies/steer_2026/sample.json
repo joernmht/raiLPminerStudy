@@ -1,0 +1,1518 @@
+{
+ "feedback_version": "2026.12.1",
+ "items": [
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp1.P1.glmflash.ZS.t10.r11",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "7d7b46412fbddb38bafe2d9e498a895f38d1a698d4ea1a94afbcf065a6cb5afa",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.glmflash.PS.t10.r01",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "4e6a3e9fe66d24712731494fb7ab5fd3de437a4da151850fa3f8f1925974e644",
+   "workflow": "PS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp2.P5.glmflash.ZS.t06.r08",
+   "model": "glmflash",
+   "paper": "P5",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "d8bdbb46d0ec4d0a765a91f6f1d7267fba91544b08f73935c0edf22fc025ede5",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.glmflash.CFC.t06.r11",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "069c08499f68a624ec8865816eea37740ecf16553be71c16bd83e57ad4b5f925",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.glmflash.CFC.t10.r13",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "b332fe4704a00934fbc52ea8f1f5016ab26d7fe702fd1181590bf29ded6f0a6a",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp2.P3.glmflash.ZS.t06.r07",
+   "model": "glmflash",
+   "paper": "P3",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "0eb6fb785d3d48d3634346ca381f90cf67bfd6e198bef580978b64598d015b27",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "detached",
+    "unused"
+   ],
+   "id": "exp2.P3.glmflash.ZS.t06.r03",
+   "model": "glmflash",
+   "paper": "P3",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "23e9037ca8b5b246a32acf2661b691b24b81f73a390beccf5df86ea7044c3efb",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp1.P1.glmflash.ZS.t10.r04",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "5b977eafad70006a8c672d7924734c01a00a8a75ed0c8a6792459297fc306cff",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp2.P4.glmflash.ZS.t06.r09",
+   "model": "glmflash",
+   "paper": "P4",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "8375caca2459f3cddb3ec07ef39fba66a6f0e437a2011b27f718c59bb8473016",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp2.P5.glmflash.ZS.t06.r13",
+   "model": "glmflash",
+   "paper": "P5",
+   "pool": 32,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "098548f181c68c0507db18eb5295e5397a7692058d50350053d029d549ed5326",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "no_formulation"
+   ],
+   "id": "exp1.P1.glmflash.CFC.t02.r10",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 4,
+   "stage": "no_formulation",
+   "stratum": "other",
+   "temperature": 0.2,
+   "text_sha256": "6392e40685b38f33ffc9ec259f88ade08f2bc70bb15d70839d392c911d35ee03",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "objective_count"
+   ],
+   "id": "exp2.P5.glmflash.ZS.t06.r14",
+   "model": "glmflash",
+   "paper": "P5",
+   "pool": 4,
+   "stage": "objective_count",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "1a33e3fa53df04210462b965c32138d0a46573d00af6210b9adc09bc20df2f1f",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "no_integer",
+    "detached"
+   ],
+   "id": "exp2.P5.glmflash.ZS.t06.r02",
+   "model": "glmflash",
+   "paper": "P5",
+   "pool": 4,
+   "stage": "no_integer",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "6cbff22d3605cb91ed86664394e05060d70cc8f2dd8a8a2dbf2d7358eaa5aaf8",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp2.P2.glmflash.ZS.t06.r15",
+   "model": "glmflash",
+   "paper": "P2",
+   "pool": 8,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "76e8501355c27ecd72d3b37d5a1ddaa85ca5614a1046255889aea6b3d31293b8",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp2.P4.glmflash.ZS.t06.r14",
+   "model": "glmflash",
+   "paper": "P4",
+   "pool": 8,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "6004044e131dfff326423c3b5216dbe4b6ba2770ef07691d75839ac9ebe811af",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp1.P1.glmflash.PS.t10.r14",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 8,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 1.0,
+   "text_sha256": "0f002982be325dab2921cae9b440f4a0cfc030045bffb7075e787f67a06d16e9",
+   "workflow": "PS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp1.P1.glmflash.CFC.t02.r07",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 8,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.2,
+   "text_sha256": "7bbac0dd7a14ade859afac1fc2c48b1556c96586c590cbf3f826229263632548",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.glmflash.ZS.t10.r01",
+   "kind": "capacity",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "99226fd1a218b07450088e52f51d263d0f438a62cbea7b2a328c703dce2d14ef",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.glmflash.PS.t10.r04",
+   "kind": "capacity",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "bf1bea6da0c0378cb78d91386b7a67892dec86016712ae85c6ed9d266bec2054",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.glmflash.PS.t02.r09",
+   "kind": "running",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "206d0bed2218368df332d6dce374137b1efd60bf584241c1b0c98c26789ca1f2",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp2.P3.glmflash.ZS.t06.r09",
+   "kind": "cancellation",
+   "model": "glmflash",
+   "paper": "P3",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "457d37c186cc470701a1dc9e74d578620467d5e3316146da37dc4e47e18e9b17",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.glmflash.CFC.t10.r08",
+   "kind": "capacity",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "e5286e323d918d831b3aaf74f7a3cfad70e5bd4c03e19312313e5c175c8b8046",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.glmflash.ZS.t10.r09",
+   "kind": "capacity",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "03bc70bbd8d7fa849461a46b1d9cbf4f10eaca3786da3d1b9d21c3d4a3a1fd58",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.glmflash.ZS.t02.r07",
+   "kind": "capacity",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "141e9f24e8f4d6c9d7f46e8f329f99ad8c285d04c172f9fe33a017011b29da0b",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp2.P2.glmflash.ZS.t06.r09",
+   "kind": "capacity",
+   "model": "glmflash",
+   "paper": "P2",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "5d3f2364d2b458dba5a92eb67680639c6068ec83e0b544780bb106f4f91cee45",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.glmflash.ZS.t06.r15",
+   "kind": "capacity",
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "5a09bd4047a520634f70a4726c0f39bc2a6ab67dca3570b9f68315268900ebaf",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.glmflash.PS.t02.r02",
+   "kind": null,
+   "model": "glmflash",
+   "paper": "P1",
+   "pool": 168,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "669840a6be14ae7fdc436c2345b0cd20bbd300592562fc92f8b484dc0d0fb083",
+   "workflow": "PS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.deepseek.CFC.t10.r03",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "2258207532fceaaefebfb05b99cfd057d2cf8046385ff990bacdfa63147e7625",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp2.P4.deepseek.ZS.t06.r11",
+   "model": "deepseek",
+   "paper": "P4",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "eeeb1da9def6b4b2215cc67e95303a5ccbd812615714c43824e49dede49c840e",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp1.P1.deepseek.ZS.t10.r05",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "5f1282a974c16c501d7b03132d36add8647ecd16d57a49ca0aa81c1dfca1b336",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp1.P1.deepseek.ZS.t06.r15",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "144827e75e085d832f0ed61348f07d23a5ee24ec9420dac3f354a9bdfe449666",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.deepseek.PS.t02.r05",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.2,
+   "text_sha256": "92084c23f0010e96b3821864c9b895387aa720e6c3ad933f193adb731ac4130f",
+   "workflow": "PS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.deepseek.CFC.t02.r01",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.2,
+   "text_sha256": "8837478e740aef2ab55ff26141ec539b9a8414d378c659da89f36d1a7b4452ab",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.deepseek.CFC.t06.r02",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "8e2ad7ac58d11d29868438285f24df98d69e9608d61922a40116269708b316a0",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp2.P4.deepseek.ZS.t06.r03",
+   "model": "deepseek",
+   "paper": "P4",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "4c9e22500284dbb299d1479bd8895bb2a85460f2c47cc3805cf0e87ad23b7772",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp2.P4.deepseek.ZS.t06.r02",
+   "model": "deepseek",
+   "paper": "P4",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "a232a264b96b4e00193c3c922705ad8bf5a51845d0923bff0451ce5056060163",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "detached",
+    "unused"
+   ],
+   "id": "exp1.P1.deepseek.PS.t02.r06",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 55,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.2,
+   "text_sha256": "2736b3987a55fea98653fe2fb100043c8e19122987e7e40417055967211aea60",
+   "workflow": "PS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "no_core"
+   ],
+   "id": "exp2.P2.deepseek.ZS.t06.r14",
+   "model": "deepseek",
+   "paper": "P2",
+   "pool": 7,
+   "stage": "no_core",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "4716b78182918e681b87a3e8c4f946a4657821f3f455a1e49ddb25064b75680d",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "objective_count",
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp2.P3.deepseek.ZS.t06.r02",
+   "model": "deepseek",
+   "paper": "P3",
+   "pool": 7,
+   "stage": "objective_count",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "a2f3bd837255b3d80b3b50bbafdf3cfb579b263ecd192a1a8e94780827112448",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "objective_count"
+   ],
+   "id": "exp2.P5.deepseek.ZS.t06.r04",
+   "model": "deepseek",
+   "paper": "P5",
+   "pool": 7,
+   "stage": "objective_count",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "548d7217fee7c8cddf6f0219b4c473543b20e67d974e0ed47d1787e7e14861c4",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached",
+    "unused"
+   ],
+   "id": "exp1.P1.deepseek.PS.t02.r09",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 13,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.2,
+   "text_sha256": "04ff8e1e592c18d98ea20eb512a98733f28c60aae4ee4106394138b74625648e",
+   "workflow": "PS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp2.P2.deepseek.ZS.t06.r02",
+   "model": "deepseek",
+   "paper": "P2",
+   "pool": 13,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "52eaea49387a16e3912e12136c0aaa25e2a18a2a166b3c1d621a744c14197fa8",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp1.P1.deepseek.OE.t06.r14",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 13,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "8dd53708cb177922326a40c1acc181fddf39bd45acdda446e18751c5d80a7b0a",
+   "workflow": "OE"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp1.P1.deepseek.ZS.t10.r08",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 13,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 1.0,
+   "text_sha256": "96e065db0d55069d47a09e420e864215918f4d58b883f6c62d6907763d4772b0",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp2.P5.deepseek.ZS.t06.r10",
+   "kind": "cancellation",
+   "model": "deepseek",
+   "paper": "P5",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "3db3dbd6f64877e37fe2697390b2f9d98616b785a2e6512b269787550e26fae0",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.deepseek.CFC.t06.r04",
+   "kind": "cancellation",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "16bbd34e35e6ff520b9f1c6f23cac3f715bdeab2c2c9a8550c01a08cf32468fc",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.deepseek.PS.t10.r14",
+   "kind": null,
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "4116042cc4ca52718b0d2dea656e2f2d2b6316505555afffc9e6755610ae0d7e",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.deepseek.OE.t02.r13",
+   "kind": "capacity",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "acf497ddd1a2bddfa4e1a74795ed524c32cb25e4e232eed22aea285eec9be198",
+   "workflow": "OE"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.deepseek.ZS.t02.r03",
+   "kind": null,
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "44c511aabd3b51a5accb1e18c56255ea963e3fdc945610493cb83fd9f452e9b4",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.deepseek.PS.t02.r04",
+   "kind": "capacity",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "a057f75cf306fdb95e268da5fafd989fda16a10cfdd0f50c054fa4e0e2e23970",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.deepseek.PS.t02.r13",
+   "kind": null,
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "e8bff3cadd61dd854c5358c5686b3cea074ba0263f53b4013fce492c0b40d8a0",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp2.P2.deepseek.ZS.t06.r01",
+   "kind": "cancellation",
+   "model": "deepseek",
+   "paper": "P2",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "2fe0d175b948d4a9c0dd409399c628fe01a59d4ea8ef2df5839c09683a2dcae1",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.deepseek.ZS.t10.r03",
+   "kind": "capacity",
+   "model": "deepseek",
+   "paper": "P1",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "3285c11bdcc71913f6da20099f2ba57e5a8f6d7545af676e724ecb3917f08d5b",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp2.P3.deepseek.ZS.t06.r03",
+   "kind": "dwell",
+   "model": "deepseek",
+   "paper": "P3",
+   "pool": 136,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "f2742d33635e562df5b78a1d5ff7c3112559e01b99e8f35cbb1506441b5de8a3",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.gptoss.PS.t02.r02",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.2,
+   "text_sha256": "b7b472668e27b6c14583bf7f22a7e1c2a12ebf86b20f51686c894ac199498a9d",
+   "workflow": "PS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp2.P5.gptoss.ZS.t06.r15",
+   "model": "gptoss",
+   "paper": "P5",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "6f547b89db771d8f18df865435e287c59ffc3d16454245e9bd0ab602ef06f4f8",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp2.P4.gptoss.ZS.t06.r02",
+   "model": "gptoss",
+   "paper": "P4",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "f254e6f50f1e86c5d1bbdd53c8ae4c0097c86078240da120f11c5306a3c94a1b",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.gptoss.OE.t10.r15",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "9b2b439c45491f119b9f51b5120bc0b8a358f7dcdc0d1ff81ff20f3c5ca98a77",
+   "workflow": "OE"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp2.P2.gptoss.ZS.t06.r12",
+   "model": "gptoss",
+   "paper": "P2",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "aaede23a8ad6b329cf51d17718c58bd321782a9fe106775eaccd33fe8094668a",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.gptoss.ZS.t06.r07",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "8994e5e75f74f1b33c70914f465f605c632ce7a64929ca25859c46b0ed3fcad6",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.gptoss.OE.t06.r08",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "87a9ce31912c99148e9c06c70c218af81eb2d4e34a46b5aa9c4ee8cbf4d676be",
+   "workflow": "OE"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp2.P2.gptoss.ZS.t06.r08",
+   "model": "gptoss",
+   "paper": "P2",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "728e1cba3556eb06039f2e6dcdbb3983e4853a63592c46e1f03b98431a207ef4",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.gptoss.CFC.t10.r12",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "5455cfe286f93bdd4c62143a0db2f1583e46e0bce1c93cb68e38b346b805f7d9",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.gptoss.CFC.t10.r01",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 73,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "f2cf103f4e87cbe587f50b70bb2301246c6c0515ac24ef2751f50b577f0b80bf",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "objective_count",
+    "nonlinear"
+   ],
+   "id": "exp2.P5.gptoss.ZS.t06.r09",
+   "model": "gptoss",
+   "paper": "P5",
+   "pool": 5,
+   "stage": "objective_count",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "9d20507396bcb1ab84cf41daad8aa40d350b1257460fa1484be417b103eeb290",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "objective_count",
+    "nonlinear"
+   ],
+   "id": "exp2.P5.gptoss.ZS.t06.r01",
+   "model": "gptoss",
+   "paper": "P5",
+   "pool": 5,
+   "stage": "objective_count",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "fe77b2e35d7758d64299466ffcbc6355ab4d7faf2548365dd839b310a9e9a843",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "no_integer",
+    "detached"
+   ],
+   "id": "exp2.P2.gptoss.ZS.t06.r13",
+   "model": "gptoss",
+   "paper": "P2",
+   "pool": 5,
+   "stage": "no_integer",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "840dd70539f33696fa41641dd12710d4ea2ca5dffef3b1dff38535b64d2793fc",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp2.P3.gptoss.ZS.t06.r01",
+   "model": "gptoss",
+   "paper": "P3",
+   "pool": 20,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "fb670e0b325896ed8e583f2587705b4e343e674612963efae94a6a895b275211",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached",
+    "unused"
+   ],
+   "id": "exp2.P5.gptoss.ZS.t06.r11",
+   "model": "gptoss",
+   "paper": "P5",
+   "pool": 20,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "2f837801e0260f1de8d72703d070b521d66078c4995f675c6c6dcb95571e2df9",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp2.P4.gptoss.ZS.t06.r10",
+   "model": "gptoss",
+   "paper": "P4",
+   "pool": 20,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "84b8f46c2c73129df5f399c28f3d2639d853eecfdfe6423ccf96988f38697ad7",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp1.P1.gptoss.PS.t10.r01",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 20,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 1.0,
+   "text_sha256": "a9a8efc40c26474edce73c992fdd505a0bb3541bc905bfcfbae4f859818a98fb",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp2.P2.gptoss.ZS.t06.r10",
+   "kind": "cancellation",
+   "model": "gptoss",
+   "paper": "P2",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "99918fbf2f041c65ee60110f26a4834f5bd13a75f7de249e0ae9fa8aba434045",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.OE.t06.r01",
+   "kind": "headway",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "a9d5dd31971b9ecd36b94c04f0e980a5e933af627658e87afab67c2f5c3f4840",
+   "workflow": "OE"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.OE.t10.r09",
+   "kind": "cancellation",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "a411692143d4358906ac22361ca76296be3813250455dd800019012b888cd9f5",
+   "workflow": "OE"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.PS.t06.r10",
+   "kind": "headway",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "ead46f0dd3e7a538bebbf90d6c2c7139859639940284d343855873188ee8a235",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.ZS.t02.r14",
+   "kind": "capacity",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "15b99f08fb02cba9d69591f66d45ce9ba5caf6eb5e4acead8c77fd0530f448cd",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.OE.t10.r12",
+   "kind": "cancellation",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "ccfeaf9fe32e8b32fe8443f15348305f88802a3d5a18ac55758cf04b133bb983",
+   "workflow": "OE"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.PS.t02.r07",
+   "kind": "cancellation",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "08b86a35f7c82efab1d2fbf55cc07c2e49ef2aab2536aa2855356cd58580b7ca",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.ZS.t10.r11",
+   "kind": "headway",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "fc3cbdcd0b4035d33dcfb36f4d7e5e34c3e0c107d9bc4fdf06fe98189536b215",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.OE.t06.r09",
+   "kind": "capacity",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "a267959d07be73ae85b850b51bf0e5c179b43888edac37912f8bf9edb908f942",
+   "workflow": "OE"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.gptoss.PS.t10.r15",
+   "kind": "cancellation",
+   "model": "gptoss",
+   "paper": "P1",
+   "pool": 126,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "3b02cabfe66eaf122abe20f3db38bd1e894a2422542ad46d7afaa2a5b1f4298d",
+   "workflow": "PS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.qwen.CFC.t10.r07",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "dafdec6cfba1e0eae86aa12dcdc30f6ea447c215c1f3f41a27882a136266860a",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.qwen.CFC.t10.r08",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "02f191f2dd1a4a3291572aa51f7919ebf05aba53b520509f6268c4be5aa7165e",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp1.P1.qwen.ZS.t10.r05",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "8479638718d99ab038cd4a976efb1fdff2766b4e167e3b320a90f234cd42e36e",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.qwen.CFC.t10.r10",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "d964f8a85caad26056dc2e3a01909452604c086f7cdf97ea4204216dddcb9884",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.qwen.CFC.t02.r03",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.2,
+   "text_sha256": "31535d64a6547f317fe07799eda935d7850acd48dc158a759377be66bafd7d25",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp2.P4.qwen.ZS.t06.r10",
+   "model": "qwen",
+   "paper": "P4",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "73ae33e648e08c10a05b17e4577cb581d758b327ef2acb6a30f8c2e359ad5837",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear",
+    "unused"
+   ],
+   "id": "exp2.P4.qwen.ZS.t06.r06",
+   "model": "qwen",
+   "paper": "P4",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.6,
+   "text_sha256": "92414410ac8287f04ad979a461c09b70cf3cfb7e57dc30ffbd2c57bb30c593c1",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.qwen.OE.t10.r02",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "02362f2b7f4a1706d2ad6279a335d1cf309dd8317ac61096eb560c90c8cdfd63",
+   "workflow": "OE"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.qwen.OE.t02.r07",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 0.2,
+   "text_sha256": "a493e4fc572c315cc79cfe64290c89cc8e0e94a57f7d9f849b487a719857093b",
+   "workflow": "OE"
+  },
+  {
+   "findings": [
+    "nonlinear"
+   ],
+   "id": "exp1.P1.qwen.CFC.t10.r03",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 31,
+   "stage": "nonlinear",
+   "stratum": "nonlinear",
+   "temperature": 1.0,
+   "text_sha256": "50bcedc043f253208da1aac02eea1aedd5ff82b4b372139437c628f56779e1f3",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "objective_count"
+   ],
+   "id": "exp2.P5.qwen.ZS.t06.r11",
+   "model": "qwen",
+   "paper": "P5",
+   "pool": 12,
+   "stage": "objective_count",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "a77b85d965fde475367a653ec67a3f911f4aebd5d3d51f7e53e780af8e7bb8fc",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "objective_count",
+    "unused"
+   ],
+   "id": "exp2.P2.qwen.ZS.t06.r01",
+   "model": "qwen",
+   "paper": "P2",
+   "pool": 12,
+   "stage": "objective_count",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "ec44abaf3c38225ad6fd4279111b4df1870a75d7c102eb53092cb2c5a2ed0bb1",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "no_integer",
+    "detached"
+   ],
+   "id": "exp2.P2.qwen.ZS.t06.r12",
+   "model": "qwen",
+   "paper": "P2",
+   "pool": 12,
+   "stage": "no_integer",
+   "stratum": "other",
+   "temperature": 0.6,
+   "text_sha256": "7d96161637e66ff8ac2ac3481b1ace5a945327392476dec9be3d75ee568dd418",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp2.P4.qwen.ZS.t06.r15",
+   "model": "qwen",
+   "paper": "P4",
+   "pool": 18,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "6e342243e0fc2d7490551d48e1e4d538baed152e25159ed0d54768ecc021e592",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached",
+    "unused"
+   ],
+   "id": "exp1.P1.qwen.ZS.t06.r13",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 18,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "1299423007313ba42c2ae87c13cd8354d9ec200fffc4d10863933f486beca392",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp1.P1.qwen.CFC.t02.r07",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 18,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.2,
+   "text_sha256": "3a60639aeb0d74b61de3f28b22cb96bed358ae8e10e4976c29ae1634e395efe9",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [
+    "detached"
+   ],
+   "id": "exp2.P4.qwen.ZS.t06.r02",
+   "model": "qwen",
+   "paper": "P4",
+   "pool": 18,
+   "stage": "usable",
+   "stratum": "detached",
+   "temperature": 0.6,
+   "text_sha256": "97cefe4727cdeed53ae3b35af722459dd3e3de27dae13b47e9a1fdb307bc8fe4",
+   "workflow": "ZS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.PS.t02.r15",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "5404745151335fd27bbae79256981c5e2a84d1c1edffb6596636ec3665c37296",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.PS.t02.r01",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "ba5388853270febabe645b72da16364da95e9e89f781faaad40e5aaf5cba719c",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.OE.t10.r15",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "c1d997f4f02b66c1e06db57fef0dcec6b2e53b58461f4353b3bf4f6d6aee12ea",
+   "workflow": "OE"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.CFC.t06.r02",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "f4bb1d96cb305bff0710d24af6bf080cef1ba98770d46ab9dc98fae8ab16b759",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.OE.t10.r07",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "f71431a53b67747d1e37a75a4bfa774e17c78dec6a86accdf4282df4cf860177",
+   "workflow": "OE"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.OE.t06.r11",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "9585f97fbfc06be0cfeeaaa92d5119d01699c2beb13163bff4e46b568f5dc0eb",
+   "workflow": "OE"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.CFC.t02.r14",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.2,
+   "text_sha256": "5d83333ec886d9762a294f6f453342a3ac5f18a0520ae5bd607596d9f8e98efa",
+   "workflow": "CFC"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.PS.t10.r04",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 1.0,
+   "text_sha256": "883245bb61a1d9ec5461c4ecacfaf0eddad191af56efe9b60642acf307bb0b6a",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp1.P1.qwen.PS.t06.r05",
+   "kind": "capacity",
+   "model": "qwen",
+   "paper": "P1",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "b0b3e3ba9a58d2b6b8166d1a4f507886a2a705afa6e2f01197635df8af0b19c2",
+   "workflow": "PS"
+  },
+  {
+   "findings": [],
+   "id": "exp2.P4.qwen.ZS.t06.r14",
+   "kind": "cancellation",
+   "model": "qwen",
+   "paper": "P4",
+   "pool": 146,
+   "stage": "usable",
+   "stratum": "clean",
+   "temperature": 0.6,
+   "text_sha256": "9c2b45486441df2a6404fc4bf82d49202767d9f13be26bafbd357c128ba3301e",
+   "workflow": "ZS"
+  }
+ ],
+ "max_rounds": 2,
+ "models": {
+  "deepseek": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "glmflash": "zai-org/GLM-5.3-Flash",
+  "gptoss": "openai/gpt-oss-120b",
+  "qwen": "Qwen/Qwen3.8-27B"
+ },
+ "per_model": {
+  "clean": 10,
+  "detached": 4,
+  "nonlinear": 10,
+  "other": 3
+ },
+ "seed": 20261212,
+ "temperature": 0.6
+}
