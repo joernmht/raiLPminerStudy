@@ -283,6 +283,7 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
         m[f"fbCleanTwo{tag}"] = pct(a["clean_2"], allr["n"])
         m[f"fbCleanTwo{tag}N"] = _n(a["clean_2"])
         lo, hi = wilson(a["clean_2"], allr["n"])
+        m[f"fbNotCleanTwo{tag}"] = _n(allr["n"] - a["clean_2"])
         m[f"fbCleanTwo{tag}CI"] = f"{100 * lo:.0f} to {100 * hi:.0f}\\,\\%"
         m[f"fbUsableOne{tag}"] = pct(f["usable_1"], fail["n"])
         m[f"fbUsableTwo{tag}"] = pct(f["usable_2"], fail["n"])
@@ -350,13 +351,18 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
             m[f"sv{tag}OptimalShare"] = pct(g.get("optimal", 0), g["n"])
             m[f"sv{tag}NotExpressible"] = _n(g.get("not_expressible", 0))
             m[f"sv{tag}Infeasible"] = _n(g.get("infeasible", 0))
-    for key, tag in (("repair|feedback", "RepairGraph"), ("repair|generic", "RepairGeneric")):
+            m[f"sv{tag}CodeError"] = _n(g.get("code_error", 0))
+    for key, tag in (("repair|feedback", "RepairGraph"), ("repair|generic", "RepairGeneric"),
+                     ("clean|generic", "CleanGeneric"), ("clean|grow", "CleanGrow"),
+                     ("clean|shrink", "CleanShrink"), ("clean|add", "CleanAdd")):  # fmt: skip
         p = v["paired"].get(key)
         if p and p["n"]:
             m[f"sv{tag}Gained"], m[f"sv{tag}Lost"] = _n(p["gained"]), _n(p["lost"])
             m[f"sv{tag}Test"] = _p(p["p"])
     m["svGraphVsGenericTest"] = _p(v["paired"]["feedback_vs_generic"]["p"])
     m["svTexts"] = _n(sum(g["n"] for k, g in v["groups"].items() if not k.startswith("failing")))
+    top = [g for k, g in v["groups"].items() if not k.startswith("failing")]
+    m["svCodeErrorShare"] = pct(sum(g.get("code_error", 0) for g in top), sum(g["n"] for g in top))
     if autofit:
         pts = lambda x: f"{100 * x:.0f}"  # noqa: E731
         m["afRandom"] = pts(autofit["regret_random_mean"])

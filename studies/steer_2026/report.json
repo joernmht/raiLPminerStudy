@@ -1,0 +1,772 @@
+{
+ "kinds": [
+  "cancellation",
+  "capacity",
+  "dwell",
+  "headway",
+  "running"
+ ],
+ "repair": {
+  "delta_constraints_feedback": {
+   "median": 3.0,
+   "n": 66,
+   "unchanged": 8
+  },
+  "delta_constraints_generic": {
+   "median": 2.0,
+   "n": 64,
+   "unchanged": 13
+  },
+  "findings": {
+   "detached": {
+    "feedback": 20,
+    "generic": 15,
+    "n": 21
+   },
+   "no_core": {
+    "feedback": 1,
+    "generic": 1,
+    "n": 1
+   },
+   "no_formulation": {
+    "feedback": 1,
+    "generic": 1,
+    "n": 1
+   },
+   "no_integer": {
+    "feedback": 3,
+    "generic": 3,
+    "n": 3
+   },
+   "nonlinear": {
+    "feedback": 43,
+    "generic": 22,
+    "n": 44
+   },
+   "objective_count": {
+    "feedback": 7,
+    "generic": 2,
+    "n": 7
+   },
+   "unused": {
+    "feedback": 17,
+    "generic": 14,
+    "n": 17
+   }
+  },
+  "n_complete": 68,
+  "n_sampled": 68,
+  "paired": {
+   "clean": {
+    "both": 33,
+    "feedback_only": 33,
+    "generic_only": 2,
+    "neither": 0,
+    "p": 0.0
+   },
+   "clean_1": {
+    "both": 22,
+    "feedback_only": 33,
+    "generic_only": 3,
+    "neither": 10,
+    "p": 0.0
+   },
+   "usable": {
+    "both": 39,
+    "feedback_only": 27,
+    "generic_only": 2,
+    "neither": 0,
+    "p": 0.0
+   }
+  },
+  "rows": {
+   "all": {
+    "feedback": {
+     "clean_1": 55,
+     "clean_2": 66,
+     "second_round": 12,
+     "unparsed": 1,
+     "usable_1": 61,
+     "usable_2": 66
+    },
+    "generic": {
+     "clean_1": 25,
+     "clean_2": 35,
+     "second_round": 40,
+     "unparsed": 3,
+     "usable_1": 32,
+     "usable_2": 41
+    },
+    "n": 68
+   },
+   "deepseek": {
+    "feedback": {
+     "clean_1": 12,
+     "clean_2": 17,
+     "second_round": 5,
+     "unparsed": 0,
+     "usable_1": 15,
+     "usable_2": 17
+    },
+    "generic": {
+     "clean_1": 3,
+     "clean_2": 6,
+     "second_round": 12,
+     "unparsed": 2,
+     "usable_1": 3,
+     "usable_2": 7
+    },
+    "n": 17
+   },
+   "detached": {
+    "feedback": {
+     "clean_1": 10,
+     "clean_2": 15,
+     "second_round": 5,
+     "unparsed": 1,
+     "usable_1": 10,
+     "usable_2": 15
+    },
+    "generic": {
+     "clean_1": 7,
+     "clean_2": 10,
+     "second_round": 9,
+     "unparsed": 0,
+     "usable_1": 13,
+     "usable_2": 15
+    },
+    "n": 16
+   },
+   "failing": {
+    "feedback": {
+     "clean_1": 45,
+     "clean_2": 51,
+     "second_round": 7,
+     "unparsed": 0,
+     "usable_1": 51,
+     "usable_2": 51
+    },
+    "generic": {
+     "clean_1": 18,
+     "clean_2": 25,
+     "second_round": 31,
+     "unparsed": 3,
+     "usable_1": 19,
+     "usable_2": 26
+    },
+    "n": 52
+   },
+   "glmflash": {
+    "feedback": {
+     "clean_1": 13,
+     "clean_2": 16,
+     "second_round": 3,
+     "unparsed": 1,
+     "usable_1": 14,
+     "usable_2": 16
+    },
+    "generic": {
+     "clean_1": 10,
+     "clean_2": 12,
+     "second_round": 7,
+     "unparsed": 0,
+     "usable_1": 11,
+     "usable_2": 13
+    },
+    "n": 17
+   },
+   "gptoss": {
+    "feedback": {
+     "clean_1": 14,
+     "clean_2": 16,
+     "second_round": 3,
+     "unparsed": 0,
+     "usable_1": 15,
+     "usable_2": 16
+    },
+    "generic": {
+     "clean_1": 7,
+     "clean_2": 10,
+     "second_round": 9,
+     "unparsed": 1,
+     "usable_1": 9,
+     "usable_2": 11
+    },
+    "n": 17
+   },
+   "nonlinear": {
+    "feedback": {
+     "clean_1": 36,
+     "clean_2": 40,
+     "second_round": 4,
+     "unparsed": 0,
+     "usable_1": 39,
+     "usable_2": 40
+    },
+    "generic": {
+     "clean_1": 13,
+     "clean_2": 18,
+     "second_round": 24,
+     "unparsed": 3,
+     "usable_1": 13,
+     "usable_2": 19
+    },
+    "n": 40
+   },
+   "other": {
+    "feedback": {
+     "clean_1": 9,
+     "clean_2": 11,
+     "second_round": 3,
+     "unparsed": 0,
+     "usable_1": 12,
+     "usable_2": 11
+    },
+    "generic": {
+     "clean_1": 5,
+     "clean_2": 7,
+     "second_round": 7,
+     "unparsed": 0,
+     "usable_1": 6,
+     "usable_2": 7
+    },
+    "n": 12
+   },
+   "qwen": {
+    "feedback": {
+     "clean_1": 16,
+     "clean_2": 17,
+     "second_round": 1,
+     "unparsed": 0,
+     "usable_1": 17,
+     "usable_2": 17
+    },
+    "generic": {
+     "clean_1": 5,
+     "clean_2": 7,
+     "second_round": 12,
+     "unparsed": 0,
+     "usable_1": 9,
+     "usable_2": 10
+    },
+    "n": 17
+   }
+  }
+ },
+ "retest": {
+  "changes": {
+   "no_integer>nonlinear": 1,
+   "no_integer>usable": 1,
+   "nonlinear>usable": 1,
+   "objective_count>nonlinear": 1,
+   "usable>nonlinear": 7
+  },
+  "delta_constraints": [
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   0,
+   1,
+   -1,
+   2,
+   2,
+   0,
+   1,
+   -3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0,
+   0,
+   -1,
+   -1,
+   3,
+   -6,
+   0,
+   0,
+   5,
+   0,
+   -1,
+   2,
+   0,
+   0,
+   0,
+   1,
+   0,
+   17,
+   -3,
+   0,
+   0,
+   -4,
+   1,
+   3,
+   0,
+   19,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   -3,
+   0,
+   0,
+   2,
+   -1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_abs_delta_constraints": 19,
+  "n": 108,
+  "same_clean": 98,
+  "same_constraints": 65,
+  "same_stage": 97,
+  "same_variables": 97,
+  "sized": 107,
+  "usable": 56,
+  "usable_lost": 7,
+  "within_two": 96
+ },
+ "solving": {
+  "groups": {
+   "clean|add": {
+    "code_error": 16,
+    "infeasible": 10,
+    "n": 36,
+    "not_expressible": 4,
+    "optimal": 6
+   },
+   "clean|baseline": {
+    "code_error": 21,
+    "infeasible": 6,
+    "n": 40,
+    "not_expressible": 3,
+    "optimal": 10
+   },
+   "clean|generic": {
+    "code_error": 19,
+    "infeasible": 5,
+    "n": 40,
+    "not_expressible": 2,
+    "optimal": 14
+   },
+   "clean|grow": {
+    "code_error": 25,
+    "infeasible": 5,
+    "n": 40,
+    "not_expressible": 8,
+    "optimal": 2
+   },
+   "clean|shrink": {
+    "code_error": 16,
+    "infeasible": 7,
+    "n": 40,
+    "not_expressible": 2,
+    "optimal": 15
+   },
+   "failing|baseline": {
+    "code_error": 15,
+    "infeasible": 6,
+    "n": 52,
+    "not_expressible": 20,
+    "optimal": 10,
+    "timeout": 1
+   },
+   "failing|feedback": {
+    "code_error": 23,
+    "infeasible": 14,
+    "n": 52,
+    "not_expressible": 2,
+    "optimal": 13
+   },
+   "failing|generic": {
+    "code_error": 27,
+    "infeasible": 6,
+    "n": 52,
+    "not_expressible": 8,
+    "optimal": 10,
+    "timeout": 1
+   },
+   "reference|reference": {
+    "code_error": 5,
+    "n": 6,
+    "optimal": 1
+   },
+   "repair|baseline": {
+    "code_error": 24,
+    "infeasible": 8,
+    "n": 68,
+    "not_expressible": 22,
+    "optimal": 13,
+    "timeout": 1
+   },
+   "repair|feedback": {
+    "code_error": 31,
+    "infeasible": 16,
+    "n": 68,
+    "not_expressible": 3,
+    "optimal": 18
+   },
+   "repair|generic": {
+    "code_error": 32,
+    "infeasible": 10,
+    "n": 68,
+    "not_expressible": 10,
+    "optimal": 15,
+    "timeout": 1
+   }
+  },
+  "paired": {
+   "clean|add": {
+    "gained": 3,
+    "lost": 5,
+    "n": 36,
+    "p": 0.7266
+   },
+   "clean|generic": {
+    "gained": 8,
+    "lost": 4,
+    "n": 40,
+    "p": 0.3877
+   },
+   "clean|grow": {
+    "gained": 1,
+    "lost": 9,
+    "n": 40,
+    "p": 0.0215
+   },
+   "clean|shrink": {
+    "gained": 10,
+    "lost": 5,
+    "n": 40,
+    "p": 0.3018
+   },
+   "feedback_vs_generic": {
+    "feedback_only": 7,
+    "generic_only": 4,
+    "n": 68,
+    "p": 0.5488
+   },
+   "repair|feedback": {
+    "gained": 11,
+    "lost": 6,
+    "n": 68,
+    "p": 0.3323
+   },
+   "repair|generic": {
+    "gained": 8,
+    "lost": 6,
+    "n": 68,
+    "p": 0.7905
+   }
+  }
+ },
+ "steering": {
+  "add_skipped": 4,
+  "arms": {
+   "add": {
+    "clean": 22,
+    "fewer_constraints": 3,
+    "kind_n": 36,
+    "kind_present": 32,
+    "kind_present_usable": 25,
+    "kinds": {
+     "cancellation": 10,
+     "capacity": 21,
+     "dwell": 1,
+     "headway": 3,
+     "running": 1
+    },
+    "median_after": 17,
+    "median_before": 14,
+    "median_delta_constraints": 4,
+    "median_delta_variables": 2,
+    "more_constraints": 30,
+    "n": 36,
+    "parsed": 35,
+    "stages": {
+     "nonlinear": 8,
+     "unparsed": 1,
+     "usable": 27
+    },
+    "usable": 27
+   },
+   "generic": {
+    "clean": 36,
+    "fewer_constraints": 5,
+    "kind_n": 36,
+    "kind_present": 1,
+    "kind_present_usable": 0,
+    "kinds": {
+     "cancellation": 10,
+     "capacity": 21,
+     "dwell": 1,
+     "headway": 3,
+     "running": 1
+    },
+    "median_after": 15.5,
+    "median_before": 14.0,
+    "median_delta_constraints": 1.0,
+    "median_delta_variables": 0.0,
+    "more_constraints": 23,
+    "n": 40,
+    "parsed": 40,
+    "stages": {
+     "nonlinear": 3,
+     "usable": 37
+    },
+    "usable": 37
+   },
+   "grow": {
+    "clean": 12,
+    "complied_usable": 21,
+    "fewer_constraints": 1,
+    "median_after": 23,
+    "median_before": 14,
+    "median_delta_constraints": 9,
+    "median_delta_variables": 7,
+    "more_constraints": 33,
+    "n": 40,
+    "parsed": 35,
+    "stages": {
+     "nonlinear": 12,
+     "unparsed": 5,
+     "usable": 23
+    },
+    "usable": 23
+   },
+   "shrink": {
+    "clean": 36,
+    "complied_usable": 30,
+    "fewer_constraints": 34,
+    "median_after": 9.0,
+    "median_before": 14.0,
+    "median_delta_constraints": -5.0,
+    "median_delta_variables": -3.0,
+    "more_constraints": 3,
+    "n": 40,
+    "parsed": 40,
+    "stages": {
+     "nonlinear": 4,
+     "usable": 36
+    },
+    "usable": 36
+   }
+  },
+  "deltas": {
+   "add": [
+    9,
+    9,
+    2,
+    2,
+    0,
+    6,
+    7,
+    2,
+    4,
+    2,
+    1,
+    9,
+    5,
+    4,
+    2,
+    16,
+    -1,
+    4,
+    0,
+    -9,
+    6,
+    1,
+    1,
+    5,
+    5,
+    -1,
+    32,
+    5,
+    3,
+    11,
+    6,
+    3,
+    8,
+    10,
+    1
+   ],
+   "generic": [
+    -1,
+    1,
+    10,
+    5,
+    -5,
+    7,
+    4,
+    2,
+    4,
+    13,
+    2,
+    0,
+    3,
+    -2,
+    3,
+    0,
+    0,
+    2,
+    5,
+    -1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    4,
+    1,
+    0,
+    0,
+    -1,
+    1,
+    0,
+    2,
+    2,
+    10,
+    1,
+    0,
+    0,
+    2,
+    0
+   ],
+   "grow": [
+    6,
+    8,
+    15,
+    10,
+    9,
+    8,
+    11,
+    15,
+    2,
+    11,
+    5,
+    6,
+    38,
+    53,
+    10,
+    17,
+    18,
+    19,
+    5,
+    10,
+    -2,
+    4,
+    0,
+    4,
+    16,
+    9,
+    18,
+    13,
+    8,
+    4,
+    6,
+    8,
+    14,
+    19,
+    7
+   ],
+   "shrink": [
+    -5,
+    1,
+    -3,
+    -3,
+    -5,
+    -8,
+    2,
+    -3,
+    -2,
+    -5,
+    -8,
+    -3,
+    -12,
+    -9,
+    -9,
+    -5,
+    1,
+    -22,
+    -7,
+    -13,
+    -4,
+    0,
+    -5,
+    -8,
+    -6,
+    0,
+    -3,
+    -3,
+    -1,
+    -4,
+    -11,
+    -6,
+    -2,
+    -7,
+    0,
+    -4,
+    -5,
+    -9,
+    -12,
+    -2
+   ]
+  },
+  "n_sampled": 40
+ }
+}
