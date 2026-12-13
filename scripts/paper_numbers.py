@@ -240,6 +240,11 @@ def main() -> int:
     mac["yOneMulti"] = yield_of([r for r in exp1 if r["workflow"] != "ZS"])
     for wf in WORKFLOWS:
         mac[f"yOne{wf}"] = yield_of([r for r in exp1 if r["workflow"] == wf])
+    for m in models:  # single cells that the text names (the table left the paper, 2026-12-13)
+        for wf in WORKFLOWS:
+            mac[f"yCell{m.capitalize()}{wf}"] = yield_of(
+                [r for r in exp1 if r["model"] == m and r["workflow"] == wf]
+            )
     model_yield = {m: sum(r["stage"] == "usable" for r in exp1 if r["model"] == m)
                    / sum(r["model"] == m for r in exp1) for m in models}  # fmt: skip
     best, worst = max(models, key=model_yield.get), min(models, key=model_yield.get)

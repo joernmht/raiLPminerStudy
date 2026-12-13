@@ -50,7 +50,8 @@ from genstudy.metrics import core_model, graph_metrics
 from genstudy.store import RunStore
 
 fs.apply()
-AUTHORS = {"P1": "Shi", "P2": "Versluis", "P3": "Zhu", "P4": "Liu", "P5": "Lövétei"}
+AUTHORS = {"P1": "Shi 2026", "P2": "Versluis 2025", "P3": "Zhu 2025", "P4": "Liu 2026",
+           "P5": "Lövétei 2025"}  # fmt: skip
 WORKFLOWS = ("ZS", "CFC", "OE", "PS")
 
 

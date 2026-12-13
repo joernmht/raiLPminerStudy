@@ -53,7 +53,8 @@ GENERIC = {
                   "combined", "integrated", "trsmp"},
 }  # fmt: skip
 #: Input papers and models as the figure names them (Tables 1 and A.1 of the paper).
-AUTHORS = {"P1": "Shi", "P2": "Versluis", "P3": "Zhu", "P4": "Liu", "P5": "Lövétei"}
+AUTHORS = {"P1": "Shi 2026", "P2": "Versluis 2025", "P3": "Zhu 2025", "P4": "Liu 2026",
+           "P5": "Lövétei 2025"}  # fmt: skip
 SHORT = {"glmflash": "GLM-Flash", "deepseek": "DeepSeek", "gptoss": "gpt-oss",
          "qwen": "Qwen", "minimax": "MiniMax"}  # fmt: skip
 _LABEL = re.compile(r"^\(\w+\)\s*(line \d+:)?\s*")
