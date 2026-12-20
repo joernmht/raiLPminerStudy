@@ -202,6 +202,8 @@ def main() -> int:
         "nlLinearizable": str(nl["binary"] + nl["logic"] + nl["piecewise"]),
         "nlParserLow": f"{100 * parser_low:.0f}",
         "nlParserHigh": f"{100 * parser_high:.0f}",
+        "nlContinuousLow": f"{wilson(nl['continuous'], audit['sample'])[0]:.0f}",
+        "nlContinuousHigh": f"{wilson(nl['continuous'], audit['sample'])[1]:.0f}",
         "yieldCorrected": pct(stage["usable"] + parser_share * stage["nonlinear"], n_runs),
     }
 

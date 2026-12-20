@@ -111,7 +111,7 @@ def sankey(summary: dict, out: Path, names: dict[str, str]) -> Path:
             ("objective count", ("objective_count",), fs.GELB),
             ("empty core", ("no_core",), fs.ORANGE),
             ("nonlinear / LP", ("nonlinear", "no_integer"), fs.ROT),
-            ("usable as written", ("usable",), fs.TUERKIS),
+            ("usable, no warning", ("usable",), fs.TUERKIS),
             ("usable, warning", ("warning",), fs.LIGHTTUERKIS)]  # fmt: skip
     warned_by_model = Counter(r["model"] for r in rows
                               if r["stage"] == "usable" and r["cut_constraints"])  # fmt: skip

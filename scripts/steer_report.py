@@ -6,7 +6,8 @@ Reads ``studies/steer_2026/`` (sample, revisions, regraph, solve) and writes ``r
 ``steer_macros.tex``, ``tab_steer_repair.tex``, ``tab_steer_steering.tex``,
 ``tab_steer_solve.tex`` and ``fig_steer.pdf`` there. No request; deterministic. The outcomes
 are those fixed in ADR-0011: repair by arm and round, harm, compliance with a steering
-direction as measured on the graph, and the solvability check. The macros of the calibration
+direction as measured on the graph, the solvability check, and the usable and clean shares of
+the first drafts as the comparison for a steered revision. The macros of the calibration
 check (``scripts/autofit_check.py``) are written here as well.
 """
 
@@ -24,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import steer
 
 from genstudy.config import load_study
-from genstudy.feedback import KINDS, constraint_kinds
+from genstudy.feedback import KINDS, constraint_kinds, diagnose
 from genstudy.graphing import parse_reply
 from genstudy.metrics import core_model
 from genstudy.store import RunStore
@@ -91,6 +92,28 @@ def load(spec) -> dict:
               if r["final"]}  # fmt: skip
     return {"items": items, "base_size": base_size, "revs": revs, "regraph": regraph,
             "solved": solved}  # fmt: skip
+
+
+def fresh(spec) -> dict:
+    """First drafts of the models of the experiment: how many are usable, how many clean.
+
+    The comparison for a steered revision: all runs of Experiments 1 and 2 of these models,
+    with *clean* as in the draw of the sample (usable and no finding).
+    """
+    rows = json.loads((spec.root / "analysis" / "summary.json").read_text(encoding="utf-8"))["rows"]
+    n = usable = clean = 0
+    for model in steer.MODELS:
+        base = steer._baseline(spec, model)
+        for r in rows:
+            if r["model"] != model:
+                continue
+            n += 1
+            if r["stage"] != "usable":
+                continue
+            usable += 1
+            b = base[r["run_id"]]
+            clean += not diagnose(b["model"], gate_passed=b["gate_passed"])
+    return {"n": n, "usable": usable, "clean": clean}
 
 
 def repair(d: dict) -> dict:
@@ -277,6 +300,9 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
     m["fbOtherDrafts"] = _n(r["rows"]["other"]["n"])
     m["fbDetachedDrafts"] = _n(det["n"])
     m["fbCleanDrafts"] = _n(s["n_sampled"])
+    f0 = rep["fresh"]
+    m["srFreshN"], m["srFreshUsable"], m["srFreshClean"] = (
+        _n(f0["n"]), pct(f0["usable"], f0["n"]), pct(f0["clean"], f0["n"]))  # fmt: skip
     for arm, tag in (("feedback", "Graph"), ("generic", "Generic")):
         a, f = allr[arm], fail[arm]
         m[f"fbCleanOne{tag}"] = pct(a["clean_1"], allr["n"])
@@ -588,7 +614,7 @@ def main() -> int:
     spec = load_study(steer.REPO / steer.STUDY)
     d = load(spec)
     rep = {"repair": repair(d), "steering": steering(d), "retest": retest(d),
-           "solving": solving(d), "kinds": sorted(KINDS)}  # fmt: skip
+           "solving": solving(d), "fresh": fresh(spec), "kinds": sorted(KINDS)}  # fmt: skip
     steer._write_json(OUT / "report.json", rep)
     path = spec.root / "analysis" / "autofit.json"
     autofit = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None

@@ -1,4 +1,9 @@
 {
+ "fresh": {
+  "clean": 576,
+  "n": 960,
+  "usable": 727
+ },
  "kinds": [
   "cancellation",
   "capacity",
