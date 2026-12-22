@@ -387,6 +387,17 @@
   "within_two": 96
  },
  "solving": {
+  "code_errors": {
+   "IndexError": 2,
+   "KeyError": 116,
+   "NameError": 13,
+   "PulpError": 12,
+   "RecursionError": 1,
+   "SyntaxError": 11,
+   "TypeError": 29,
+   "UnboundLocalError": 1,
+   "ValueError": 4
+  },
   "groups": {
    "clean|add": {
     "code_error": 16,

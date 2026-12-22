@@ -35,7 +35,7 @@ NAMES = {"glmflash": "GLM-5.3-Flash", "deepseek": "DeepSeek-V4.1-Flash",
 # (check shown above the stream, stage a run leaves at, label of the exit, colour)
 CHECKS = [
     ("answer\nnot empty", "empty_answer", "empty\nanswer", fs.MIDGREY),
-    ("notation\ngate", "no_formulation", "no\nformulation", fs.MIDGREY),
+    ("notation\ncheck", "no_formulation", "no\nformulation", fs.MIDGREY),
     ("parser", "unparsed", "parser\nfailure", fs.LIGHTGREY),
     ("one\nobjective", "objective_count", "several\nobjectives", fs.GELB),
     ("coherent core\nnot empty", "no_core", "empty\ncore", fs.ORANGE),
@@ -137,14 +137,14 @@ def sankey(summary: dict, out: Path, names: dict[str, str]) -> Path:
     bx.set_yticks(range(len(models)), labels)
     bx.invert_yaxis()
     bx.set_xlim(0, 100)
-    bx.set_xlabel("share of the model's runs (%), by the check at which a run leaves")
+    bx.set_xlabel("share of the LLM's runs (%), by the check at which a run leaves")
     bx.spines[["top", "right"]].set_visible(False)
     bx.tick_params(axis="y", length=0)
     bx.legend(ncol=7, loc="lower center", bbox_to_anchor=(0.42, 1.02), handlelength=1.1,
               columnspacing=1.0, handletextpad=0.4, borderaxespad=0)  # fmt: skip
     fig.text(0.008, 0.985, "A  Every run leaves at the first check it fails", fontsize=7.5,
              fontweight="bold", va="top")  # fmt: skip
-    fig.text(0.008, 0.365, "B  Per model", fontsize=7.5, fontweight="bold", va="top")
+    fig.text(0.008, 0.365, "B  Per LLM", fontsize=7.5, fontweight="bold", va="top")
     path = out / "yield_sankey.png"
     fs.save(fig, path)
     return path
@@ -198,7 +198,7 @@ def flow(summary: dict, out: Path) -> Path:
         (
             "formulation in the answer",
             "no_formulation",
-            "no formulation (notation gate,\nor the parser found none)",
+            "no formulation (notation check,\nor the parser found none)",
         ),
         ("parsed into a graph", "unparsed", "parser failure (instrument error)"),
         ("exactly one objective function", "objective_count", "no objective or several"),

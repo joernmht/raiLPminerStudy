@@ -198,7 +198,7 @@ def main() -> int:
     ]
     (out / "domain_macros.tex").write_text("\n".join(macros) + "\n", encoding="utf-8", newline="\n")
 
-    fig, (a, b) = plt.subplots(1, 2, figsize=(fs.WIDTH, 2.75),
+    fig, (a, b) = plt.subplots(1, 2, figsize=(fs.WIDTH, 2.9),
                                gridspec_kw={"width_ratios": [1.0, 1.0], "wspace": 0.42})  # fmt: skip
     M = np.array([[matrix[p][q] for q in papers] for p in papers])
     vmax = max(0.3, float(M.max()))
@@ -207,14 +207,14 @@ def main() -> int:
     a.set_xticks(range(len(papers)), labels, rotation=30, ha="right")
     a.set_yticks(range(len(papers)), labels)
     a.tick_params(length=0)
-    a.set_xlabel("published formulation of")
+    a.set_xlabel("reference MILP of")
     a.set_ylabel("generated from")
     for i in range(len(papers)):
         for j in range(len(papers)):
             a.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=6.8,
                    color="white" if M[i, j] > 0.45 * vmax else "black",
                    fontweight="bold" if i == j else "normal")  # fmt: skip
-    a.set_title("A  Similarity of the names (mean cosine)")
+    a.set_title("A  Domain relevance (mean cosine similarity)")
     cb = fig.colorbar(im, ax=a, fraction=0.046, pad=0.03)
     cb.outline.set_linewidth(0.5)
     cb.ax.tick_params(labelsize=6.5, width=0.5, length=2)
@@ -237,8 +237,8 @@ def main() -> int:
     b.legend(ncol=5, loc="upper left", handlelength=1.4, columnspacing=0.9, handletextpad=0.4)
     b.set_ylim(min(0.68, float(cdf.groupby(["workflow", "temperature"])["diversity"].mean().min()) - 0.01),
                max(0.84, float(cdf.groupby(["workflow", "temperature"])["diversity"].mean().max()) + 0.03))  # fmt: skip
-    b.set_title("B  Diversity of the replicates of a cell")
-    fig.subplots_adjust(left=0.1, right=0.98, top=0.9, bottom=0.2)
+    b.set_title("B  Diversity")
+    fig.subplots_adjust(left=0.1, right=0.98, top=0.9, bottom=0.25)
     fs.save(fig, out / "domain.png")
     print(
         json.dumps(

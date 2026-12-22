@@ -175,7 +175,7 @@ def main() -> int:
         ("A  By input paper (all runs)", [AUTHORS.get(p, p) for p in papers],
          [[r["share_by_paper"][p] for p in papers] for r in cons],
          [[p in r["references"] for p in papers] for r in cons]),
-        ("B  By model (Experiment 1, anchor paper)", [SHORT.get(m, m) for m in llms],
+        ("B  By LLM (Experiment 1, anchor paper)", [SHORT.get(m, m) for m in llms],
          [[r["share_by_llm_anchor"][m] for m in llms] for r in cons],
          [["P1" in r["references"]] * len(llms) for r in cons]),
     ]  # fmt: skip

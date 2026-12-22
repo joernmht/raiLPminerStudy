@@ -33,11 +33,11 @@ from genstudy.store import RunStore
 OUT = steer.OUT
 REPAIR = ("nonlinear", "other", "detached")
 STRATA = {"nonlinear": "Nonlinear expression", "other": "Other failed check",
-          "detached": "Usable, detached part"}  # fmt: skip
+          "detached": "Usable, with detached part"}  # fmt: skip
 MODELS = {"glmflash": "GLM-5.3-Flash", "deepseek": "DeepSeek-V4.1-Flash",
           "gptoss": "gpt-oss-120b", "qwen": "Qwen3.8-27B"}  # fmt: skip
-ARMS = {"baseline": "Draft", "generic": "Generic request", "feedback": "Graph feedback",
-        "grow": "Steered: larger", "shrink": "Steered: smaller", "add": "Steered: add a kind",
+ARMS = {"baseline": "Initial formulation", "generic": "Generic request", "feedback": "Graph feedback",
+        "grow": "Steered: larger", "shrink": "Steered: smaller", "add": "Steered: add a constraint",
         "reference": "Published formulations"}  # fmt: skip
 OUTCOMES = ("optimal", "infeasible", "not_expressible", "code_error")
 
@@ -242,10 +242,17 @@ def retest(d: dict) -> dict:
     }  # fmt: skip
 
 
+def _error_name(stderr: str | None) -> str:
+    """The exception a script ended with; a KeyError is an index missing in the invented data."""
+    lines = (stderr or "").strip().splitlines()
+    return lines[-1].split(":")[0].split(".")[-1].strip() if lines else "none"
+
+
 def solving(d: dict) -> dict:
     """Outcome 5: the solvability check per group of texts and arm, and paired by draft."""
     out: dict = {"groups": {}, "paired": {}}
     by_group: dict[tuple[str, str], Counter] = defaultdict(Counter)
+    errors: Counter = Counter()
     for (item_id, arm), r in d["solved"].items():
         if arm == "reference":
             group = "reference"
@@ -254,8 +261,11 @@ def solving(d: dict) -> dict:
             if d["items"][item_id]["stratum"] in ("nonlinear", "other"):
                 by_group["failing", arm][r["result"]["outcome"]] += 1
         by_group[group, arm][r["result"]["outcome"]] += 1
+        if r["result"]["outcome"] == "code_error":
+            errors[_error_name(r["result"].get("stderr_tail"))] += 1
     for (group, arm), c in sorted(by_group.items()):
         out["groups"][f"{group}|{arm}"] = {"n": sum(c.values()), **dict(c)}
+    out["code_errors"] = dict(errors.most_common())
     for group, arms in (("repair", ("feedback", "generic")),
                         ("clean", ("generic", "grow", "shrink", "add"))):  # fmt: skip
         for arm in arms:
@@ -353,6 +363,8 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
             m[f"sr{tag}KindUsable"] = _n(a["kind_present_usable"])
         if "complied_usable" in a:
             m[f"sr{tag}Complied"] = _n(a["complied_usable"])
+        m[f"sr{tag}Nonlinear"] = _n(a["stages"].get("nonlinear", 0))
+        m[f"sr{tag}Unparsed"] = _n(a["stages"].get("unparsed", 0))
     m["srAddSkipped"] = _n(s["add_skipped"])
     m["rtDrafts"] = _n(t["n"])
     m["rtSameStage"] = _n(t["same_stage"])
@@ -388,6 +400,8 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
     m["svGraphVsGenericTest"] = _p(v["paired"]["feedback_vs_generic"]["p"])
     m["svTexts"] = _n(sum(g["n"] for k, g in v["groups"].items() if not k.startswith("failing")))
     top = [g for k, g in v["groups"].items() if not k.startswith("failing")]
+    m["svCodeErrors"] = _n(sum(v["code_errors"].values()))
+    m["svKeyErrors"] = _n(v["code_errors"].get("KeyError", 0))
     m["svCodeErrorShare"] = pct(sum(g.get("code_error", 0) for g in top), sum(g["n"] for g in top))
     if autofit:
         pts = lambda x: f"{100 * x:.0f}"  # noqa: E731
@@ -408,7 +422,7 @@ def tables(rep: dict) -> dict[str, str]:
     lines = [head + r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
              r" & & \multicolumn{3}{c}{Graph feedback} & \multicolumn{3}{c}{Generic request} \\",
              r"\cmidrule(lr){3-5}\cmidrule(l){6-8}",
-             r" & Drafts & 1 round & 2 rounds & usable & 1 round & 2 rounds & usable \\",
+             r" & MILPs & 1 round & 2 rounds & usable & 1 round & 2 rounds & usable \\",
              r"\midrule"]  # fmt: skip
 
     def row(label: str, key: str) -> str:
@@ -420,12 +434,12 @@ def tables(rep: dict) -> dict[str, str]:
 
     lines += [row(label, key) for key, label in STRATA.items()]
     lines += [r"\midrule"] + [row(label, key) for key, label in MODELS.items()]
-    lines += [r"\midrule", row("All drafts with findings", "all"), r"\bottomrule", r"\end{tabular}"]
+    lines += [r"\midrule", row("All defective MILPs", "all"), r"\bottomrule", r"\end{tabular}"]
     out = {"tab_steer_repair.tex": "\n".join(lines) + "\n"}
 
     lines = [head + r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
              r" & & & & \multicolumn{4}{c}{Constraint families} \\", r"\cmidrule(l){5-8}",
-             r"Request & Drafts & Usable & Clean & median before & median after & more & fewer \\",
+             r"Request & MILPs & Usable & Defect-free & median before & median after & more & fewer \\",
              r"\midrule"]  # fmt: skip
     for arm in ("generic", "grow", "shrink", "add"):
         a = s["arms"].get(arm)
@@ -437,11 +451,11 @@ def tables(rep: dict) -> dict[str, str]:
     out["tab_steer_steering.tex"] = "\n".join(lines) + "\n"
 
     lines = [head + r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
-             r"Drafts & Text & Texts & Optimal & Infeasible & Not expressible & Code error & Other \\",
+             r"MILPs & Version & Number & Optimal & Infeasible & Not expressible & Code error & Other \\",
              r"\midrule"]  # fmt: skip
-    blocks = (("With findings", "repair", ("baseline", "generic", "feedback")),
-              ("Clean", "clean", ("baseline", "generic", "grow", "shrink", "add")),
-              ("Published", "reference", ("reference",)))  # fmt: skip
+    blocks = (("Defective", "repair", ("baseline", "generic", "feedback")),
+              ("Defect-free", "clean", ("baseline", "generic", "grow", "shrink", "add")),
+              ("Reference", "reference", ("reference",)))  # fmt: skip
     for b, (label, group, arms) in enumerate(blocks):
         if b:
             lines.append(r"\midrule")
@@ -450,7 +464,7 @@ def tables(rep: dict) -> dict[str, str]:
             if not g:
                 continue
             other = g["n"] - sum(g.get(o, 0) for o in OUTCOMES)
-            name = "Formulation" if arm == "reference" else ARMS[arm]
+            name = "Published formulation" if arm == "reference" else ARMS[arm]
             lines.append(f"{label if k == 0 else ''} & {name} & {g['n']} & "
                          + " & ".join(str(g.get(o, 0)) for o in OUTCOMES) + f" & {other} \\\\")  # fmt: skip
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -484,15 +498,15 @@ def requests_table() -> str:
 
     rows = [
         ("Generic request", fb.GENERIC_MESSAGE),
-        ("Feedback request", f"{fb.FEEDBACK_HEAD} [numbered findings, Table~\\ref{{tab:findings}}] "
+        ("Feedback request", f"{fb.FEEDBACK_HEAD} [numbered list of the defects, Table~\\ref{{tab:findings}}] "
                              f"{fb.FEEDBACK_TAIL}{fb.RETURN}"),
-        ("Finding: nonlinear expressions",
+        ("Defect: nonlinear expressions",
          fb._finding_text(fb.Finding("nonlinear", ("[name: expression]",), 1)).replace("\n", " ")),
-        ("Finding: detached part",
+        ("Defect: detached part",
          fb._finding_text(fb.Finding("detached", ("[name: expression]",), 1)).replace("\n", " ")),
         ("Steering: larger", sized(fb.steering_message("grow", m))),
         ("Steering: smaller", sized(fb.steering_message("shrink", m))),
-        ("Steering: add a kind", fb.steering_message("add", m, "headway")),
+        ("Steering: add a constraint", fb.steering_message("add", m, "headway")),
     ]  # fmt: skip
     kinds = "; ".join(f"{k}: {text}" for k, (_, text) in fb.KINDS.items())
     lines = ["%% Generated by scripts/steer_report.py; do not edit.",
@@ -503,7 +517,7 @@ def requests_table() -> str:
             r"Table~\ref{tab:findings}", r"Table~\ref{tab:findings}"
         )
         lines.append(f"{label} & \\textit{{{body}}} \\\\")
-    lines.append(f"Kinds of constraints & \\textit{{{_tex(kinds)}}} \\\\")
+    lines.append(f"Constraints that can be added & \\textit{{{_tex(kinds)}}} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines) + "\n"
 
@@ -541,7 +555,7 @@ def figure(rep: dict) -> None:
     )
     ax1.set_ylim(0, 1.12)
     ax1.set_yticks([0, 0.5, 1.0], ["0", "50", "100"])
-    ax1.set_ylabel(r"Clean after revision (\%)")
+    ax1.set_ylabel(r"Defect-free MILPs (\%)")
     ax1.set_title("A  Repair")
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (fs.TUERKIS, fs.GREY, fs.MIDGREY)]
     ax1.legend(handles[:2], ["graph feedback", "generic"], loc="upper center",
@@ -549,7 +563,7 @@ def figure(rep: dict) -> None:
                borderaxespad=0.1, handletextpad=0.4)  # fmt: skip
     # B: change of constraint families per request, against the parser's own noise
     arms = ("generic", "grow", "shrink", "add")
-    names = ["generic", "larger", "smaller", "add\na kind"]
+    names = ["generic", "larger", "smaller", "add a\nconstraint"]
     colours = (fs.GREY, fs.MIDBLUE, fs.VIOLETT, fs.DUNKELBLAU)
     noise = sorted(t["delta_constraints"])
     if noise:
@@ -569,12 +583,12 @@ def figure(rep: dict) -> None:
     ax2.set_xticks(range(len(arms)), names)
     ax2.set_xlim(-0.6, len(arms) - 0.4)
     ax2.set_ylabel("Change in constraint families")
-    ax2.set_title("B  Steering of clean drafts")
+    ax2.set_title("B  Steering")
     # C: solvability check
-    groups = [("repair|baseline", "draft"), ("repair|generic", "generic"),
-              ("repair|feedback", "graph feedback"), ("clean|baseline", "draft"),
+    groups = [("repair|baseline", "initial"), ("repair|generic", "generic"),
+              ("repair|feedback", "graph feedback"), ("clean|baseline", "initial"),
               ("clean|generic", "generic"), ("clean|grow", "larger"),
-              ("clean|shrink", "smaller"), ("clean|add", "add a kind")]  # fmt: skip
+              ("clean|shrink", "smaller"), ("clean|add", "add")]  # fmt: skip
     palette = {"optimal": fs.TUERKIS, "infeasible": fs.ORANGE, "not_expressible": fs.ROT,
                "code_error": fs.MIDGREY, "other": fs.LIGHTGREY}  # fmt: skip
     ypos = [0, 1, 2, 3.6, 4.6, 5.6, 6.6, 7.6]
@@ -593,12 +607,12 @@ def figure(rep: dict) -> None:
     ax3.invert_yaxis()
     ax3.set_xlim(0, 1)
     ax3.set_xticks([0, 0.5, 1.0], ["0", "50", "100"])
-    ax3.set_xlabel(r"Texts (\%)")
+    ax3.set_xlabel(r"MILPs (\%)")
     ax3.set_title("C  Solving")
     ax3.text(
-        1.03, 1, "with\nfindings", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform()
+        1.03, 1, "defec-\ntive", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform()
     )
-    ax3.text(1.03, 5.6, "clean", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform())
+    ax3.text(1.03, 5.6, "defect-\nfree", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform())
     handles = [plt.Rectangle((0, 0), 1, 1, color=palette[o]) for o in palette]
     ax3.legend(handles, ["optimal", "infeasible", "not expressible", "code error", "other"],
                loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=3, handlelength=1,
