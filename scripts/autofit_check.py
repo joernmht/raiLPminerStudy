@@ -15,6 +15,8 @@ whether that can work, and the records of the study answer them without a new re
 3. **Does a probe on other problems transfer?** The public-benchmark check ran the same
    models and workflows on 30 word problems (ADR-0010). The workflow that does best there,
    by the validator's verdict or by the solved objective, is scored on Experiment 1.
+4. **Is a coordinated workflow better than a repeated simple one?** The checks are automatic, so
+   a run can be repeated until an answer is usable (added 2026-12-22 after a review).
 
 Deterministic (seeded). Writes ``analysis/autofit.json``; decided in docs/adr/0011.
 """
@@ -24,7 +26,9 @@ from __future__ import annotations
 import json
 import random
 import sys
+from math import comb
 from pathlib import Path
+from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -38,6 +42,27 @@ WORKFLOWS = ("ZS", "CFC", "OE", "PS")
 SEED = 20261212
 DRAWS = 20000
 PROBE_SIZES = (1, 2, 3, 5, 10, 15)
+
+
+def repeat(spec) -> dict:
+    """The alternative to a coordinated workflow: run the simple one again until an answer is usable.
+
+    Per cell of Experiment 1 (15 replicates), the share of pairs of runs with at least one
+    usable answer, averaged over the cells of a workflow, and the median time of one run.
+    """
+    rows = json.loads((spec.root / "analysis" / "summary.json").read_text(encoding="utf-8"))["rows"]
+    out = {}
+    for w in WORKFLOWS:
+        mine = [r for r in rows if r["experiment"] == "exp1" and r["workflow"] == w]
+        cells: dict[tuple, list[bool]] = {}
+        for r in mine:
+            cells.setdefault((r["model"], r["temperature"]), []).append(r["stage"] == "usable")
+        two = [1 - comb(len(x) - sum(x), 2) / comb(len(x), 2) for x in cells.values()]
+        out[w] = {"usable_in_one": round(sum(r["stage"] == "usable" for r in mine) / len(mine), 4),
+                  "usable_in_two": round(sum(two) / len(two), 4),
+                  "median_wall_s": round(median(r["wall_s"] for r in mine), 1),
+                  "requests_per_run": round(sum(r["requests"] for r in mine) / len(mine), 2)}  # fmt: skip
+    return out
 
 
 def main() -> int:
@@ -94,6 +119,7 @@ def main() -> int:
         out["transfer"][key] = {
             "models": per_model,
             "regret_mean": round(sum(v["regret"] for v in per_model.values()) / len(models), 4)}  # fmt: skip
+    out["repeat"] = repeat(spec)
     path = spec.root / "analysis" / "autofit.json"
     path.write_text(
         json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"

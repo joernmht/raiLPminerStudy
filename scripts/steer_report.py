@@ -193,6 +193,8 @@ def steering(d: dict) -> dict:
             "usable": sum(x["stage"] == "usable" for _, x in last),
             "stages": dict(Counter(x["stage"] for _, x in last)),
             "more_constraints": sum(x > 0 for x in dc), "fewer_constraints": sum(x < 0 for x in dc),
+            # a change larger than the parser's own variation (retest: within two families)
+            "more_beyond": sum(x > 2 for x in dc), "fewer_beyond": sum(x < -2 for x in dc),
             "median_delta_constraints": median(dc) if dc else None,
             "median_delta_variables": median(dv) if dv else None,
             "median_before": median(d["base_size"][i["id"]][1] for i, _ in parsed) if parsed else None,
@@ -234,6 +236,9 @@ def retest(d: dict) -> dict:
                                 if i["stage"] != r["stage"])),
         "usable": sum(i["stage"] == "usable" for i, r in rows),
         "usable_lost": sum(i["stage"] == "usable" and r["stage"] != "usable" for i, r in rows),
+        # the control for the repair: a defect that is gone when the same text is only parsed again
+        "defective": sum(i["stratum"] != "clean" for i, _ in rows),
+        "clean_by_reparsing": sum(i["stratum"] != "clean" and bool(r["clean"]) for i, r in rows),
         "within_two": sum(abs(x) <= 2 for x in dc),
         "sized": len(sized),
         "same_constraints": sum(x == 0 for x in dc), "same_variables": sum(x == 0 for x in dv),
@@ -354,6 +359,8 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
         m[f"sr{tag}NotUsable"] = _n(a["n"] - a["usable"])
         m[f"sr{tag}More"] = _n(a["more_constraints"])
         m[f"sr{tag}Fewer"] = _n(a["fewer_constraints"])
+        m[f"sr{tag}MoreBeyond"] = _n(a["more_beyond"])
+        m[f"sr{tag}FewerBeyond"] = _n(a["fewer_beyond"])
         m[f"sr{tag}MedianDelta"] = _n(a["median_delta_constraints"])
         m[f"sr{tag}Before"] = _n(a["median_before"])
         m[f"sr{tag}After"] = _n(a["median_after"])
@@ -374,6 +381,7 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
     m["rtSameConstraintsShare"] = pct(t["same_constraints"], t["sized"])
     m["rtUsable"] = _n(t["usable"])
     m["rtUsableLost"] = _n(t["usable_lost"])
+    m["rtCleanByReparsing"] = _n(t["clean_by_reparsing"])
     m["rtWithinTwo"] = _n(t["within_two"])
     m["rtMaxDelta"] = _n(t["max_abs_delta_constraints"])
     for key, tag in (("failing|baseline", "FailingDraft"), ("failing|feedback", "FailingGraph"),
@@ -405,6 +413,10 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
     m["svCodeErrorShare"] = pct(sum(g.get("code_error", 0) for g in top), sum(g["n"] for g in top))
     if autofit:
         pts = lambda x: f"{100 * x:.0f}"  # noqa: E731
+        rp = autofit["repeat"]
+        m["afRepeatZS"] = pts(rp["ZS"]["usable_in_two"]) + r"\,\%"
+        m["afSecondsZS"] = pts(rp["ZS"]["median_wall_s"] / 100)
+        m["afSecondsPS"] = pts(rp["PS"]["median_wall_s"] / 100)
         m["afRandom"] = pts(autofit["regret_random_mean"])
         m["afFixedPS"] = pts(autofit["regret_fixed_mean"]["PS"])
         m["afProbeFive"] = pts(autofit["probe"]["5"]["regret_mean"])
@@ -422,7 +434,7 @@ def tables(rep: dict) -> dict[str, str]:
     lines = [head + r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
              r" & & \multicolumn{3}{c}{Graph feedback} & \multicolumn{3}{c}{Generic request} \\",
              r"\cmidrule(lr){3-5}\cmidrule(l){6-8}",
-             r" & MILPs & 1 round & 2 rounds & usable & 1 round & 2 rounds & usable \\",
+             r" & Number & 1 round & 2 rounds & usable & 1 round & 2 rounds & usable \\",
              r"\midrule"]  # fmt: skip
 
     def row(label: str, key: str) -> str:
@@ -434,12 +446,12 @@ def tables(rep: dict) -> dict[str, str]:
 
     lines += [row(label, key) for key, label in STRATA.items()]
     lines += [r"\midrule"] + [row(label, key) for key, label in MODELS.items()]
-    lines += [r"\midrule", row("All defective MILPs", "all"), r"\bottomrule", r"\end{tabular}"]
+    lines += [r"\midrule", row("All defective formulations", "all"), r"\bottomrule", r"\end{tabular}"]
     out = {"tab_steer_repair.tex": "\n".join(lines) + "\n"}
 
     lines = [head + r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
              r" & & & & \multicolumn{4}{c}{Constraint families} \\", r"\cmidrule(l){5-8}",
-             r"Request & MILPs & Usable & Defect-free & median before & median after & more & fewer \\",
+             r"Request & Number & Usable & Defect-free & median before & median after & more & fewer \\",
              r"\midrule"]  # fmt: skip
     for arm in ("generic", "grow", "shrink", "add"):
         a = s["arms"].get(arm)
@@ -451,7 +463,7 @@ def tables(rep: dict) -> dict[str, str]:
     out["tab_steer_steering.tex"] = "\n".join(lines) + "\n"
 
     lines = [head + r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
-             r"MILPs & Version & Number & Optimal & Infeasible & Not expressible & Code error & Other \\",
+             r"Formulation & Version & Number & Optimal & Infeasible & Not expressible & Code error & Other \\",
              r"\midrule"]  # fmt: skip
     blocks = (("Defective", "repair", ("baseline", "generic", "feedback")),
               ("Defect-free", "clean", ("baseline", "generic", "grow", "shrink", "add")),

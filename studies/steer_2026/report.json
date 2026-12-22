@@ -266,6 +266,8 @@
    "objective_count>nonlinear": 1,
    "usable>nonlinear": 7
   },
+  "clean_by_reparsing": 5,
+  "defective": 68,
   "delta_constraints": [
    1,
    1,
@@ -536,6 +538,7 @@
   "arms": {
    "add": {
     "clean": 22,
+    "fewer_beyond": 1,
     "fewer_constraints": 3,
     "kind_n": 36,
     "kind_present": 32,
@@ -551,6 +554,7 @@
     "median_before": 14,
     "median_delta_constraints": 4,
     "median_delta_variables": 2,
+    "more_beyond": 21,
     "more_constraints": 30,
     "n": 36,
     "parsed": 35,
@@ -563,6 +567,7 @@
    },
    "generic": {
     "clean": 36,
+    "fewer_beyond": 1,
     "fewer_constraints": 5,
     "kind_n": 36,
     "kind_present": 1,
@@ -578,6 +583,7 @@
     "median_before": 14.0,
     "median_delta_constraints": 1.0,
     "median_delta_variables": 0.0,
+    "more_beyond": 11,
     "more_constraints": 23,
     "n": 40,
     "parsed": 40,
@@ -590,11 +596,13 @@
    "grow": {
     "clean": 12,
     "complied_usable": 21,
+    "fewer_beyond": 0,
     "fewer_constraints": 1,
     "median_after": 23,
     "median_before": 14,
     "median_delta_constraints": 9,
     "median_delta_variables": 7,
+    "more_beyond": 32,
     "more_constraints": 33,
     "n": 40,
     "parsed": 35,
@@ -608,11 +616,13 @@
    "shrink": {
     "clean": 36,
     "complied_usable": 30,
+    "fewer_beyond": 30,
     "fewer_constraints": 34,
     "median_after": 9.0,
     "median_before": 14.0,
     "median_delta_constraints": -5.0,
     "median_delta_variables": -3.0,
+    "more_beyond": 0,
     "more_constraints": 3,
     "n": 40,
     "parsed": 40,

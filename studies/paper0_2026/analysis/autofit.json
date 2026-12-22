@@ -157,6 +157,32 @@
   "ZS": 0.1956
  },
  "regret_random_mean": 0.1478,
+ "repeat": {
+  "CFC": {
+   "median_wall_s": 83.8,
+   "requests_per_run": 3.09,
+   "usable_in_one": 0.6311,
+   "usable_in_two": 0.8463
+  },
+  "OE": {
+   "median_wall_s": 124.4,
+   "requests_per_run": 5.76,
+   "usable_in_one": 0.7556,
+   "usable_in_two": 0.8971
+  },
+  "PS": {
+   "median_wall_s": 175.1,
+   "requests_per_run": 4.98,
+   "usable_in_one": 0.8044,
+   "usable_in_two": 0.9543
+  },
+  "ZS": {
+   "median_wall_s": 47.0,
+   "requests_per_run": 1.0,
+   "usable_in_one": 0.6667,
+   "usable_in_two": 0.8616
+  }
+ },
  "seed": 20261212,
  "transfer": {
   "accepted_frozen": {
