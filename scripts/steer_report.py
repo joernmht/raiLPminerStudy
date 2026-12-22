@@ -446,7 +446,12 @@ def tables(rep: dict) -> dict[str, str]:
 
     lines += [row(label, key) for key, label in STRATA.items()]
     lines += [r"\midrule"] + [row(label, key) for key, label in MODELS.items()]
-    lines += [r"\midrule", row("All defective formulations", "all"), r"\bottomrule", r"\end{tabular}"]
+    lines += [
+        r"\midrule",
+        row("All defective formulations", "all"),
+        r"\bottomrule",
+        r"\end{tabular}",
+    ]
     out = {"tab_steer_repair.tex": "\n".join(lines) + "\n"}
 
     lines = [head + r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
@@ -624,7 +629,9 @@ def figure(rep: dict) -> None:
     ax3.text(
         1.03, 1, "defec-\ntive", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform()
     )
-    ax3.text(1.03, 5.6, "defect-\nfree", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform())
+    ax3.text(
+        1.03, 5.6, "defect-\nfree", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform()
+    )
     handles = [plt.Rectangle((0, 0), 1, 1, color=palette[o]) for o in palette]
     ax3.legend(handles, ["optimal", "infeasible", "not expressible", "code error", "other"],
                loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=3, handlelength=1,
