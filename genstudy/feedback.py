@@ -9,6 +9,8 @@ same graph into text for the generating model, deterministically and without a m
   undeclared variables. Each finding names the elements it concerns, as the parser named them.
 * :func:`feedback_message` writes the findings as a revision request, and
   :data:`GENERIC_MESSAGE` is the control: a request to revise that carries no finding.
+  :data:`CHECKLIST_MESSAGE` is the second control: it explains every check and its remedy in the
+  words of the feedback, but does not say which check failed or which element is concerned.
 * :func:`steering_message` writes a **direction** instead of a defect: a larger model, a smaller
   one, or one with a kind of railway constraint that the graph does not contain
   (:func:`constraint_kinds`, keywords on the names and descriptions of the constraints).
@@ -25,7 +27,8 @@ from dataclasses import dataclass
 from genstudy.graphing import Equation, Model
 from genstudy.metrics import _component, build_graph
 
-FEEDBACK_VERSION = "2026.12.1"
+#: 2026.12.2 adds the checklist; the texts of 2026.12.1 are unchanged.
+FEEDBACK_VERSION = "2026.12.2"
 #: At most this many elements are listed per finding; the rest is counted.
 MAX_LISTED = 12
 
@@ -37,6 +40,30 @@ RETURN = (
 GENERIC_MESSAGE = (
     "Please review your formulation, correct any errors you find, and keep everything else "
     "as it is. " + RETURN
+)
+#: The remedies of :func:`_finding_text` without the diagnosis: the same text for every draft.
+CHECKLIST_MESSAGE = (
+    "Please check your formulation against the following list and correct every point that it "
+    "does not meet:\n"
+    "1. The answer writes out a formulation: an objective function and constraints written as "
+    "mathematical expressions, not described in words or given only as program code.\n"
+    "2. The formulation states exactly one objective function. Several objective functions are "
+    "replaced, for example, by their weighted sum.\n"
+    "3. All expressions are linear in the decision variables, as a MILP contains only linear "
+    "expressions. Replace each nonlinear expression by an equivalent linear formulation, for "
+    "example big-M constraints with a binary variable for a conditional or disjunctive rule, and "
+    "auxiliary variables with linear bounds for an absolute value, a maximum, a minimum or the "
+    "product of a binary and a bounded variable.\n"
+    "4. The domain of every decision variable is declared, and the discrete decisions of the "
+    "problem are modeled with binary or integer variables that are linked to the objective "
+    "function, directly or through constraints.\n"
+    "5. Every constraint shares decision variables, directly or through other constraints, with "
+    "the objective function. Other elements cannot change the optimum. Link them to the rest of "
+    "the model through common decision variables, or remove them.\n"
+    "6. Every declared decision variable appears in the objective function or in a constraint. "
+    "Use the others in the model or remove them.\n"
+    "7. Every decision variable that an equation refers to is declared with its domain.\n\n"
+    "Keep everything else as it is. " + RETURN
 )
 FEEDBACK_HEAD = (
     "An automatic structural check has read your formulation as a graph of decision "

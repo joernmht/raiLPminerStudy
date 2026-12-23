@@ -99,3 +99,26 @@ against the change between two parses of the same text.
   revises drafts of the main study and does not change any of its records or numbers.
 - The subset is stratified, not proportional: its repair rates are rates per stratum, and the
   paper must not read them as a yield of the whole study.
+
+## Amendment (2026-12-23, before the first request of the new arm): a checklist arm
+
+An isolated review of the manuscript pointed out that the feedback request does two things at
+once: it says **which** elements are defective, and it explains **how** such a defect is
+resolved. The generic request does neither. The comparison of the two arms can therefore not
+say whether the graph or the explanation repairs the draft. Joern, 2026-12-23: "Run the
+experiment."
+
+- **Arm `checklist`** on the same 68 drafts with findings: one fixed text
+  (`genstudy.feedback.CHECKLIST_MESSAGE`) that lists every check with the remedy in the words of
+  the feedback request, without the result of the check and without naming an element. Model,
+  settings, parser, seeds and the second round (while findings remain) are as in the other arms.
+- **Outcomes fixed in advance.** Primary: share of drafts that are clean after at most two
+  rounds, `feedback` against `checklist` (the value of the diagnosis) and `checklist` against
+  `generic` (the value of the explanation), each paired by draft with the exact McNemar test,
+  p-values adjusted for the two comparisons (Holm). Secondary: clean after one round, resolved
+  nonlinear and detached defects, usable, change in size, and the solvability check on the final
+  texts. All results are reported, whichever way they point.
+- **Limits.** The arm runs eleven days after the others, on the same served model ids. A change
+  of a served model in between cannot be excluded.
+- **Cost.** At most 136 revisions and 136 parses on ScaDS (free of charge, one process, study
+  pacing); about 120 translator requests on OpenRouter, below 1 USD (932 requests cost 3.60 USD).

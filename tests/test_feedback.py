@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from genstudy.feedback import (
+    CHECKLIST_MESSAGE,
     GENERIC_MESSAGE,
     constraint_kinds,
     diagnose,
@@ -97,3 +98,14 @@ def test_integer_variables_outside_the_core() -> None:
     m = model([var(1, "continuous"), var(2)], [obj([1])], [con(1, [1]), con(2, [2])])
     assert codes(m) == ["no_integer", "detached"]
     assert "linked to the objective function" in feedback_message(diagnose(m))
+
+
+def test_checklist_explains_the_remedies_and_carries_no_diagnosis() -> None:
+    # every remedy of the feedback for a nonlinear expression is in the checklist, word for word
+    bad = model([var(1)], [obj([1])], [con(1, [1], linear=False, name="headway")])
+    remedy = feedback_message(diagnose(bad)).split("Replace each of them by ")[1].split(".\n")[0]
+    remedy = remedy.split("\n")[0].rstrip(".")
+    assert remedy in CHECKLIST_MESSAGE
+    for word in ("headway", "found", "An automatic"):
+        assert word not in CHECKLIST_MESSAGE
+    assert CHECKLIST_MESSAGE.endswith(GENERIC_MESSAGE.split("as it is. ")[1])

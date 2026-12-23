@@ -12,7 +12,8 @@ the draft's author. A draft with findings (``genstudy.feedback.diagnose``) is re
 model that wrote it, once with the findings (arm ``feedback``) and once with a request to
 revise that carries no finding (arm ``generic``, the control: a second attempt alone). Each
 revision is parsed and checked like a first answer, and a second round follows while findings
-remain. A clean draft is steered instead: towards a larger model (``grow``), a smaller one
+remain. The arm ``checklist`` (2026-12-23) explains every check and its remedy without saying
+which one failed, and separates the diagnosis from the instruction. A clean draft is steered instead: towards a larger model (``grow``), a smaller one
 (``shrink``) and one with a kind of railway constraint its graph does not contain (``add``),
 and it also gets the generic request, which measures what a revision without a reason costs.
 
@@ -45,6 +46,7 @@ from genstudy import prompts
 from genstudy.analyze import yield_stage
 from genstudy.config import PacingSpec, load_study
 from genstudy.feedback import (
+    CHECKLIST_MESSAGE,
     FEEDBACK_VERSION,
     GENERIC_MESSAGE,
     KINDS,
@@ -70,7 +72,10 @@ MAX_ROUNDS = 2
 #: Drafts per model and stratum. ``other`` takes what there is of the rare stages.
 PER_MODEL = {"nonlinear": 10, "other": 3, "detached": 4, "clean": 10}
 OTHER_STAGES = ("objective_count", "no_integer", "no_core", "no_formulation")
-ARMS = {"repair": ("feedback", "generic"), "clean": ("generic", "grow", "shrink", "add")}
+ARMS = {
+    "repair": ("feedback", "generic", "checklist"),
+    "clean": ("generic", "grow", "shrink", "add"),
+}
 #: The generators as ScaDS serves them on 2026-12-12, each reasoning as little as it allows
 #: (ADR-0003). gpt-oss and Qwen were served by DeepInfra in the main study (ADR-0004), with the
 #: same settings in OpenRouter's notation. MiniMax-M3 is no longer served anywhere we may use,
@@ -219,6 +224,8 @@ def regraph(spec) -> None:
 def _message(arm: str, item: dict, model: Model | None, gate: bool, rnd: int) -> str | None:
     if arm == "generic":
         return GENERIC_MESSAGE
+    if arm == "checklist":
+        return CHECKLIST_MESSAGE
     if arm == "feedback":
         findings = diagnose(model, gate_passed=gate)
         return feedback_message(findings) if findings else None
