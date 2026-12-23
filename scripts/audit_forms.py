@@ -412,6 +412,8 @@ def assemble(chunks: list[Chunk]) -> tuple[str, dict[int, tuple[int, int]]]:
         if fallback is not None:
             spans[i] = (line + 1, line + 1 + s.count("\n"))
             s = "%\n" + s + "%\n"
+        elif i and chunks[i - 1][1] is not None and s[:1] == " ":
+            s = "{}" + s  # TeX skips a space at the start of a line
         parts.append(s)
         line += s.count("\n")
     return "".join(parts), spans

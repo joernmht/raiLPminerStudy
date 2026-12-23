@@ -7,7 +7,8 @@ Reads ``studies/steer_2026/`` (sample, revisions, regraph, solve) and writes ``r
 ``tab_steer_solve.tex`` and ``fig_steer.pdf`` there. No request; deterministic. The outcomes
 are those fixed in ADR-0011: repair by arm and round, harm, compliance with a steering
 direction as measured on the graph, the solvability check, and the usable and clean shares of
-the first drafts as the comparison for a steered revision. The macros of the calibration
+the first drafts as the comparison for a steered revision. The checklist request (amendment of
+2026-12-23) is reported as soon as all of its revisions exist. The macros of the calibration
 check (``scripts/autofit_check.py``) are written here as well.
 """
 
@@ -36,7 +37,8 @@ STRATA = {"nonlinear": "Nonlinear expression", "other": "Other failed check",
           "detached": "Usable, with detached part"}  # fmt: skip
 MODELS = {"glmflash": "GLM-5.3-Flash", "deepseek": "DeepSeek-V4.1-Flash",
           "gptoss": "gpt-oss-120b", "qwen": "Qwen3.8-27B"}  # fmt: skip
-ARMS = {"baseline": "Initial formulation", "generic": "Generic request", "feedback": "Graph feedback",
+ARMS = {"baseline": "Initial formulation", "generic": "Generic request",
+        "checklist": "Checklist request", "feedback": "Graph feedback",
         "grow": "Steered: larger", "shrink": "Steered: smaller", "add": "Steered: add a constraint",
         "reference": "Published formulations"}  # fmt: skip
 OUTCOMES = ("optimal", "infeasible", "not_expressible", "code_error")
@@ -59,6 +61,15 @@ def mcnemar(b: int, c: int) -> float:
         return 1.0
     tail = sum(comb(n, i) for i in range(min(b, c) + 1)) / 2**n
     return min(1.0, 2 * tail)
+
+
+def holm(ps: dict[str, float]) -> dict[str, float]:
+    """Holm-adjusted p values of a family of tests."""
+    out, worst = {}, 0.0
+    for k, key in enumerate(sorted(ps, key=ps.__getitem__)):
+        worst = max(worst, min(1.0, (len(ps) - k) * ps[key]))
+        out[key] = worst
+    return out
 
 
 def pct(k: int, n: int) -> str:
@@ -116,15 +127,23 @@ def fresh(spec) -> dict:
     return {"n": n, "usable": usable, "clean": clean}
 
 
+def repair_arms(d: dict) -> tuple[str, ...]:
+    """The arms of the repair part; the checklist counts once every defective draft has it."""
+    items = [i for i in d["items"].values() if i["stratum"] in REPAIR]
+    done = bool(items) and all((i["id"], "checklist") in d["revs"] for i in items)
+    return ("feedback", "checklist", "generic") if done else ("feedback", "generic")
+
+
 def repair(d: dict) -> dict:
     """Outcome 1 and 2: clean and usable by arm and round, per stratum and model, per finding."""
     out: dict = {"rows": {}, "findings": {}, "paired": {}}
+    arms = repair_arms(d)
     items = [i for i in d["items"].values() if i["stratum"] in REPAIR]
     complete = [i for i in items if all((i["id"], a) in d["revs"] for a in ("feedback", "generic"))]
 
     def cell(group: list[dict]) -> dict:
         row: dict = {"n": len(group)}
-        for arm in ("feedback", "generic"):
+        for arm in arms:
             rs = [d["revs"][i["id"], arm] for i in group]
             row[arm] = {
                 "clean_1": sum(bool(r["rounds"]) and r["rounds"][0]["clean"] for r in rs),
@@ -152,18 +171,35 @@ def repair(d: dict) -> dict:
         b, c = pairs[True, False], pairs[False, True]
         out["paired"][key] = {"feedback_only": b, "generic_only": c, "both": pairs[True, True],
                               "neither": pairs[False, False], "p": round(mcnemar(b, c), 4)}  # fmt: skip
+    if "checklist" in arms:
+        # The two questions of the amendment: what the diagnosis adds to the explanations
+        # (feedback against checklist) and what the explanations add to a bare request.
+        def ok(item: dict, arm: str) -> bool:
+            rounds = d["revs"][item["id"], arm]["rounds"]
+            return bool(rounds and rounds[-1]["clean"])
+
+        contrasts = {}
+        for a, b in (("feedback", "checklist"), ("checklist", "generic")):
+            pairs = Counter((ok(i, a), ok(i, b)) for i in complete)
+            contrasts[f"{a}_vs_{b}"] = {
+                f"{a}_only": pairs[True, False], f"{b}_only": pairs[False, True],
+                "both": pairs[True, True], "neither": pairs[False, False],
+                "p": round(mcnemar(pairs[True, False], pairs[False, True]), 4)}  # fmt: skip
+        for key, p in holm({k: x["p"] for k, x in contrasts.items()}).items():
+            contrasts[key]["p_holm"] = round(p, 4)
+        out["paired_checklist"] = contrasts
     for code in ("nonlinear", "objective_count", "no_integer", "detached", "unused", "no_core",
                  "no_formulation"):  # fmt: skip
         with_code = [i for i in complete if code in i["findings"]]
         row = {"n": len(with_code)}
-        for arm in ("feedback", "generic"):
+        for arm in arms:
             row[arm] = sum(
                 (last := d["revs"][i["id"], arm]["rounds"][-1])["findings"] is not None
                 and code not in [f["code"] for f in last["findings"]]
                 for i in with_code if d["revs"][i["id"], arm]["rounds"])  # fmt: skip
         out["findings"][code] = row
     # Collateral change: constraint families after the final revision against the draft.
-    for arm in ("feedback", "generic"):
+    for arm in arms:
         deltas = [d["revs"][i["id"], arm]["rounds"][-1]["metrics"]["n_constraints"]
                   - d["base_size"][i["id"]][1]
                   for i in complete if i["id"] in d["base_size"] and d["revs"][i["id"], arm]["rounds"]
@@ -271,7 +307,7 @@ def solving(d: dict) -> dict:
     for (group, arm), c in sorted(by_group.items()):
         out["groups"][f"{group}|{arm}"] = {"n": sum(c.values()), **dict(c)}
     out["code_errors"] = dict(errors.most_common())
-    for group, arms in (("repair", ("feedback", "generic")),
+    for group, arms in (("repair", repair_arms(d)),
                         ("clean", ("generic", "grow", "shrink", "add"))):  # fmt: skip
         for arm in arms:
             ids = [i for i, x in d["items"].items()
@@ -318,7 +354,9 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
     f0 = rep["fresh"]
     m["srFreshN"], m["srFreshUsable"], m["srFreshClean"] = (
         _n(f0["n"]), pct(f0["usable"], f0["n"]), pct(f0["clean"], f0["n"]))  # fmt: skip
-    for arm, tag in (("feedback", "Graph"), ("generic", "Generic")):
+    for arm, tag in (("feedback", "Graph"), ("checklist", "Checklist"), ("generic", "Generic")):
+        if arm not in allr:
+            continue
         a, f = allr[arm], fail[arm]
         m[f"fbCleanOne{tag}"] = pct(a["clean_1"], allr["n"])
         m[f"fbCleanTwo{tag}"] = pct(a["clean_2"], allr["n"])
@@ -341,6 +379,13 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
     m["fbCleanTest"] = _p(r["paired"]["clean"]["p"])
     m["fbCleanOneTest"] = _p(r["paired"]["clean_1"]["p"])
     m["fbUsableTest"] = _p(r["paired"]["usable"]["p"])
+    if "paired_checklist" in r:
+        x, y = (r["paired_checklist"][k] for k in ("feedback_vs_checklist", "checklist_vs_generic"))
+        m["fbDiagnosisTest"], m["fbExplanationTest"] = _p(x["p_holm"]), _p(y["p_holm"])
+        m["fbDiagnosisGraphOnly"] = _n(x["feedback_only"])
+        m["fbDiagnosisChecklistOnly"] = _n(x["checklist_only"])
+        m["fbExplanationChecklistOnly"] = _n(y["checklist_only"])
+        m["fbExplanationGenericOnly"] = _n(y["generic_only"])
     m["fbGraphOnly"] = _n(r["paired"]["clean"]["feedback_only"])
     m["fbGenericOnly"] = _n(r["paired"]["clean"]["generic_only"])
     for arm, tag in (
@@ -387,7 +432,7 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
     for key, tag in (("failing|baseline", "FailingDraft"), ("failing|feedback", "FailingGraph"),
                      ("failing|generic", "FailingGeneric"), ("repair|baseline", "RepairDraft"),
                      ("repair|feedback", "RepairGraph"), ("repair|generic", "RepairGeneric"),
-                     ("clean|baseline", "CleanDraft"), ("clean|generic", "CleanGeneric"),
+                     ("repair|checklist", "RepairChecklist"), ("clean|baseline", "CleanDraft"), ("clean|generic", "CleanGeneric"),
                      ("clean|grow", "CleanGrow"), ("clean|shrink", "CleanShrink"),
                      ("clean|add", "CleanAdd"), ("reference|reference", "Reference")):  # fmt: skip
         g = v["groups"].get(key)
@@ -399,6 +444,7 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
             m[f"sv{tag}Infeasible"] = _n(g.get("infeasible", 0))
             m[f"sv{tag}CodeError"] = _n(g.get("code_error", 0))
     for key, tag in (("repair|feedback", "RepairGraph"), ("repair|generic", "RepairGeneric"),
+                     ("repair|checklist", "RepairChecklist"),
                      ("clean|generic", "CleanGeneric"), ("clean|grow", "CleanGrow"),
                      ("clean|shrink", "CleanShrink"), ("clean|add", "CleanAdd")):  # fmt: skip
         p = v["paired"].get(key)
@@ -431,16 +477,19 @@ def macros(rep: dict, autofit: dict | None) -> dict[str, str]:
 def tables(rep: dict) -> dict[str, str]:
     r, s, v = rep["repair"], rep["steering"], rep["solving"]
     head = "%% Generated by scripts/steer_report.py; do not edit.\n"
-    lines = [head + r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
-             r" & & \multicolumn{3}{c}{Graph feedback} & \multicolumn{3}{c}{Generic request} \\",
-             r"\cmidrule(lr){3-5}\cmidrule(l){6-8}",
-             r" & Number & 1 round & 2 rounds & usable & 1 round & 2 rounds & usable \\",
+    shown = [a for a in ("feedback", "checklist", "generic") if a in r["rows"]["all"]]
+    heads = " & ".join(rf"\multicolumn{{3}}{{c}}{{{ARMS[a]}}}" for a in shown)
+    rules = "".join(rf"\cmidrule({'l' if k == len(shown) - 1 else 'lr'}){{{3 * k + 3}-{3 * k + 5}}}"
+                    for k in range(len(shown)))  # fmt: skip
+    lines = [head + rf"\begin{{tabular}}{{@{{}}lr{'rrr' * len(shown)}@{{}}}}", r"\toprule",
+             rf" & & {heads} \\", rules,
+             " & Number" + " & 1 round & 2 rounds & usable" * len(shown) + r" \\",
              r"\midrule"]  # fmt: skip
 
     def row(label: str, key: str) -> str:
         x = r["rows"][key]
         cells = [str(x["n"])]
-        for arm in ("feedback", "generic"):
+        for arm in shown:
             cells += [str(x[arm]["clean_1"]), str(x[arm]["clean_2"]), str(x[arm]["usable_2"])]
         return f"{label} & " + " & ".join(cells) + r" \\"
 
@@ -470,7 +519,7 @@ def tables(rep: dict) -> dict[str, str]:
     lines = [head + r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
              r"Formulation & Version & Number & Optimal & Infeasible & Not expressible & Code error & Other \\",
              r"\midrule"]  # fmt: skip
-    blocks = (("Defective", "repair", ("baseline", "generic", "feedback")),
+    blocks = (("Defective", "repair", ("baseline", "generic", "checklist", "feedback")),
               ("Defect-free", "clean", ("baseline", "generic", "grow", "shrink", "add")),
               ("Reference", "reference", ("reference",)))  # fmt: skip
     for b, (label, group, arms) in enumerate(blocks):
@@ -495,7 +544,7 @@ def _tex(text: str) -> str:
     return text
 
 
-def requests_table() -> str:
+def requests_table(checklist: bool) -> str:
     """The request texts of the experiment, verbatim from ``genstudy.feedback``."""
     from genstudy import feedback as fb
     from genstudy.graphing import Constraint, Model, ObjectiveFunction, Variable
@@ -515,6 +564,7 @@ def requests_table() -> str:
 
     rows = [
         ("Generic request", fb.GENERIC_MESSAGE),
+        *([("Checklist request", fb.CHECKLIST_MESSAGE)] if checklist else []),
         ("Feedback request", f"{fb.FEEDBACK_HEAD} [numbered list of the defects, Table~\\ref{{tab:findings}}] "
                              f"{fb.FEEDBACK_TAIL}{fb.RETURN}"),
         ("Defect: nonlinear expressions",
@@ -553,14 +603,17 @@ def figure(rep: dict) -> None:
     # A: clean after one and two rounds, per stratum and arm
     keys = [*STRATA]
     labels = ["nonlinear", "other", "detached"]
-    w = 0.36
-    for j, (arm, colour, light) in enumerate((("feedback", fs.TUERKIS, fs.LIGHTTUERKIS),
-                                              ("generic", fs.GREY, fs.LIGHTGREY))):  # fmt: skip
+    bars = [b for b in (("feedback", fs.TUERKIS, fs.LIGHTTUERKIS, "graph feedback"),
+                        ("checklist", fs.MIDBLUE, fs.LIGHTBLUE, "checklist"),
+                        ("generic", fs.GREY, fs.LIGHTGREY, "generic"))
+            if b[0] in r["rows"]["all"]]  # fmt: skip
+    w = 0.72 / len(bars)
+    for j, (arm, colour, light, _) in enumerate(bars):
         for k, key in enumerate(keys):
             row = r["rows"][key]
             n = max(row["n"], 1)
             one, two = row[arm]["clean_1"] / n, row[arm]["clean_2"] / n
-            x = k + (j - 0.5) * w
+            x = k + (j - (len(bars) - 1) / 2) * w
             ax1.bar(x, one, w * 0.92, color=colour, label=None)
             ax1.bar(x, two - one, w * 0.92, bottom=one, color=light)
             ax1.text(
@@ -574,8 +627,8 @@ def figure(rep: dict) -> None:
     ax1.set_yticks([0, 0.5, 1.0], ["0", "50", "100"])
     ax1.set_ylabel(r"Defect-free MILPs (\%)")
     ax1.set_title("A  Repair")
-    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (fs.TUERKIS, fs.GREY, fs.MIDGREY)]
-    ax1.legend(handles[:2], ["graph feedback", "generic"], loc="upper center",
+    handles = [plt.Rectangle((0, 0), 1, 1, color=b[1]) for b in bars]
+    ax1.legend(handles, [b[3] for b in bars], loc="upper center",
                bbox_to_anchor=(0.5, -0.3), ncol=2, handlelength=1, columnspacing=1.0,
                borderaxespad=0.1, handletextpad=0.4)  # fmt: skip
     # B: change of constraint families per request, against the parser's own noise
@@ -602,13 +655,15 @@ def figure(rep: dict) -> None:
     ax2.set_ylabel("Change in constraint families")
     ax2.set_title("B  Steering")
     # C: solvability check
-    groups = [("repair|baseline", "initial"), ("repair|generic", "generic"),
-              ("repair|feedback", "graph feedback"), ("clean|baseline", "initial"),
-              ("clean|generic", "generic"), ("clean|grow", "larger"),
-              ("clean|shrink", "smaller"), ("clean|add", "add")]  # fmt: skip
+    defective = [("repair|baseline", "initial"), ("repair|generic", "generic"),
+                 ("repair|checklist", "checklist"), ("repair|feedback", "graph feedback")]  # fmt: skip
+    defective = [g for g in defective if g[0] in v["groups"]]
+    clean = [("clean|baseline", "initial"), ("clean|generic", "generic"), ("clean|grow", "larger"),
+             ("clean|shrink", "smaller"), ("clean|add", "add")]  # fmt: skip
+    groups = defective + clean
     palette = {"optimal": fs.TUERKIS, "infeasible": fs.ORANGE, "not_expressible": fs.ROT,
                "code_error": fs.MIDGREY, "other": fs.LIGHTGREY}  # fmt: skip
-    ypos = [0, 1, 2, 3.6, 4.6, 5.6, 6.6, 7.6]
+    ypos = [*range(len(defective)), *(len(defective) + 0.6 + k for k in range(len(clean)))]
     for y, (key, _) in zip(ypos, groups, strict=False):
         g = v["groups"].get(key)
         if not g:
@@ -627,10 +682,20 @@ def figure(rep: dict) -> None:
     ax3.set_xlabel(r"MILPs (\%)")
     ax3.set_title("C  Solving")
     ax3.text(
-        1.03, 1, "defec-\ntive", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform()
+        1.03,
+        (len(defective) - 1) / 2,
+        "defec-\ntive",
+        va="center",
+        fontsize=6.5,
+        transform=ax3.get_yaxis_transform(),
     )
     ax3.text(
-        1.03, 5.6, "defect-\nfree", va="center", fontsize=6.5, transform=ax3.get_yaxis_transform()
+        1.03,
+        len(defective) + 2.6,
+        "defect-\nfree",
+        va="center",
+        fontsize=6.5,
+        transform=ax3.get_yaxis_transform(),
     )
     handles = [plt.Rectangle((0, 0), 1, 1, color=palette[o]) for o in palette]
     ax3.legend(handles, ["optimal", "infeasible", "not expressible", "code error", "other"],
@@ -654,7 +719,9 @@ def main() -> int:
     body = "%% Generated by scripts/steer_report.py; do not edit.\n" + "".join(
         f"\\newcommand{{\\{k}}}{{{val}}}\n" for k, val in sorted(macros(rep, autofit).items()))  # fmt: skip
     (OUT / "steer_macros.tex").write_text(body, encoding="utf-8", newline="\n")
-    (OUT / "tab_steer_requests.tex").write_text(requests_table(), encoding="utf-8", newline="\n")
+    (OUT / "tab_steer_requests.tex").write_text(
+        requests_table("checklist" in repair_arms(d)), encoding="utf-8", newline="\n"
+    )
     for name, text in tables(rep).items():
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")
     if "--no-figure" not in sys.argv:

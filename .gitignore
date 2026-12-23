@@ -26,3 +26,8 @@ studies/benchmark_workflows_2026/requests_per_day.*.json
 # Per-machine request counters of Experiment 3.
 studies/*/requests_per_day.*.json
 studies/steer_2026/fig_steer.png
+# The 40 linearity checks for the tablet: built PDF and returned copies (boxes.json and marks.json are the record).
+studies/*/audit/short/*.pdf
+studies/*/audit/short/*.png
+studies/*/audit/short/returned/
+studies/*/audit/short/work/
