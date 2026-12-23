@@ -1,0 +1,123 @@
+"""The worked example of the paper: one formulation before and after a feedback request.
+
+    ~/.venvs/genstudy-analysis/bin/python scripts/example_figure.py
+
+Draws the two graphs of ``EXAMPLE`` from the stored parses of Experiment 3 (variables on the
+left, equations on the right, defects in orange) and writes ``fig_example.pdf`` and
+``example_macros.tex`` to ``studies/steer_2026/``. No request; deterministic. The example was
+chosen by hand: compact, two kinds of defects, repaired in one round, and not repaired by the
+generic request.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import steer
+
+from genstudy.config import load_study
+from genstudy.graphing import Model, parse_reply
+from genstudy.store import RunStore
+
+EXAMPLE = "exp1.P1.qwen.ZS.t10.r05"
+#: Symbols as in the answer of the LLM, set in the mathematics font of the paper.
+SYMBOLS = {
+    "x_{t,r}": r"$x_{t,r}$", "y_{t,l}^{+}": r"$y^{+}_{t,l}$", "z_{t,t',l}^{order}": r"$z^{order}_{t,t',l}$",
+    "Arr_{t,s}": r"$Arr_{t,s}$", "Dep_{t,s}": r"$Dep_{t,s}$", "Run_{t,l,r}": r"$Run_{t,l,r}$",
+    "E_{t,r}": r"$E_{t,r}$", "Delay_{t,s}": r"$Delay_{t,s}$", "u_{t,t',l}": r"$u_{t,t',l}$",
+    "v_{t,t',l}": r"$v_{t,t',l}$", "E_{t,l,r}": r"$E_{t,l,r}$", "W_{t,l,r}": r"$W_{t,l,r}$",
+    "E_{seg,t,l,r}": r"$E^{seg}_{t,l,r}$",
+}  # fmt: skip
+
+
+def load() -> tuple[Model, Model, dict]:
+    spec = load_study(steer.REPO / steer.STUDY)
+    model = EXAMPLE.split(".")[2]
+    before = steer._baseline(spec, model)[EXAMPLE]["model"]
+    runs = {r["run_id"]: r for r in RunStore(steer.OUT / "revisions" / f"{model}.jsonl").records()}
+    last = runs[f"{EXAMPLE}#feedback"]["rounds"][-1]
+    return before, parse_reply(last["graph_call"]["response"]["content"]), runs
+
+
+def order(m: Model) -> tuple[list[int], list[int]]:
+    """Positions of variables and equations with few crossings (repeated barycentres)."""
+    eqs = [*m.objective_functions, *m.constraints]
+    vs = [v.Number for v in m.variablesInModel]
+    es = list(range(len(eqs)))
+    for _ in range(30):
+        pos = {v: k for k, v in enumerate(vs)}
+        es.sort(key=lambda e: sum(pos[v] for v in eqs[e].VariablesIncluded) / max(1, len(eqs[e].VariablesIncluded)))  # fmt: skip
+        at = {e: k * len(vs) / len(es) for k, e in enumerate(es)}
+        deg = {v: [at[e] for e in es if v in eqs[e].VariablesIncluded] for v in vs}
+        vs.sort(key=lambda v: sum(deg[v]) / len(deg[v]) if deg[v] else 1e9)
+    return vs, es
+
+
+def draw(ax, m: Model, title: str, fs) -> None:
+    eqs = [*m.objective_functions, *m.constraints]
+    vs, es = order(m)
+    used = {v for e in eqs for v in e.VariablesIncluded}
+    y_v = {v: 1 - (k + 0.5) / len(vs) for k, v in enumerate(vs)}
+    y_e = {e: 1 - (k + 0.5) / len(es) for k, e in enumerate(es)}
+    names = {v.Number: v.Abbreviation for v in m.variablesInModel}
+    for e in es:
+        bad = not eqs[e].Linear
+        for v in eqs[e].VariablesIncluded:
+            ax.plot([0, 1], [y_v[v], y_e[e]], color=fs.ORANGE if bad else fs.MIDGREY,
+                    lw=1.1 if bad else 0.5, zorder=2 if bad else 1)  # fmt: skip
+    for v in vs:
+        colour = fs.DUNKELBLAU if v in used else fs.ORANGE
+        ax.plot(0, y_v[v], "o", ms=5, color=colour, zorder=3)
+        ax.text(
+            -0.05, y_v[v], SYMBOLS[names[v]], ha="right", va="center", fontsize=7.5, color=colour
+        )
+    for e in es:
+        objective = e < len(m.objective_functions)
+        colour = fs.DUNKELBLAU if eqs[e].Linear else fs.ORANGE
+        ax.plot(
+            1, y_e[e], "s" if objective else "D", ms=5 if objective else 4.2, color=colour, zorder=3
+        )
+        name = "Objective function" if objective else eqs[e].Name
+        ax.text(1.05, y_e[e], name, ha="left", va="center", fontsize=7, color=colour)
+    ax.set_xlim(-0.42, 2.0)
+    ax.set_ylim(-0.01, 1.01)
+    ax.set_title(title)
+    ax.axis("off")
+
+
+def main() -> int:
+    import figstyle as fs
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    before, after, runs = load()
+    fs.apply()
+    fig, axes = plt.subplots(1, 2, figsize=(fs.WIDTH, 2.75))
+    draw(axes[0], before, "A  Initial formulation", fs)
+    draw(axes[1], after, "B  After the feedback request", fs)
+    fig.subplots_adjust(left=0.0, right=1.0, top=0.92, bottom=0.01, wspace=0.02)
+    fs.save(fig, steer.OUT / "fig_example")
+    plt.close(fig)
+
+    generic = runs[f"{EXAMPLE}#generic"]["rounds"]
+    macros = {
+        "exmVariablesBefore": len(before.variablesInModel), "exmConstraintsBefore": len(before.constraints),
+        "exmVariablesAfter": len(after.variablesInModel), "exmConstraintsAfter": len(after.constraints),
+        "exmGenericRounds": {1: "one", 2: "two"}[len(generic)],
+    }  # fmt: skip
+    assert not generic[-1]["clean"], "the text says that the generic request did not repair it"
+    body = "%% Generated by scripts/example_figure.py; do not edit.\n" + "".join(
+        f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items()
+    )
+    (steer.OUT / "example_macros.tex").write_text(body, encoding="utf-8", newline="\n")
+    print(body)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
